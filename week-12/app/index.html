@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Smart Campus | Room availability</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="brand">Smart Campus</p>
+      <h1>Room A-101 availability</h1>
+      <p class="intro">Check whether this room is free for a same-day booking.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-labelledby="request-heading">
+        <h2 id="request-heading">Check a time</h2>
+        <form id="request" novalidate>
+          <div class="fields">
+            <label for="start">Start time
+              <input id="start" name="start" type="time" value="11:30" required>
+            </label>
+            <label for="durationMinutes">Duration (minutes)
+              <input id="durationMinutes" name="durationMinutes" type="number" min="1" max="120" step="1" value="60" required>
+            </label>
+            <label for="now">Current time
+              <input id="now" name="now" type="time" value="09:00" required>
+            </label>
+            <label class="checkbox" for="roomBlocked">
+              <input id="roomBlocked" name="roomBlocked" type="checkbox">
+              Room is blocked
+            </label>
+          </div>
+          <button type="submit">Check availability</button>
+        </form>
+        <div role="status" aria-atomic="true">
+          <div id="result" hidden>
+            <h3 id="decision"></h3>
+            <p id="message"></p>
+            <dl>
+              <div><dt>isAvailable</dt><dd><code id="isAvailable"></code></dd></div>
+              <div><dt>reasonCode</dt><dd><code id="reasonCode"></code></dd></div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel schedule" aria-labelledby="schedule-heading">
+        <h2 id="schedule-heading">Existing bookings</h2>
+        <ul id="bookings"></ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

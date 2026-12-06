@@ -1,0 +1,9 @@
+{
+  "F6": "=IFERROR(IF(AND(ISNUMBER(C6),C6>=0,C6<1,ABS(C6*1440-ROUND(C6*1440,0))<0.00000001),ROUND(C6*1440,0),-1),-1)",
+  "F7": "=IFERROR(IF(AND(ISNUMBER(C9),C9>=0,C9<1,ABS(C9*1440-ROUND(C9*1440,0))<0.00000001),ROUND(C9*1440,0),-1),-1)",
+  "F8": "=IFERROR(IF(AND(ISNUMBER(C7),C7=INT(C7),C7>0),F6+C7,-1),-1)",
+  "F9": "=IF(AND(F6<ROUND(Bookings!D6*1440,0),F8>ROUND(Bookings!C6*1440,0)),1,IF(AND(F6<ROUND(Bookings!D7*1440,0),F8>ROUND(Bookings!C7*1440,0)),2,0))",
+  "C12": "=C13=\"available\"",
+  "C13": "=IF(OR(F6<0,F7<0,F8<0,F8>1440),\"invalid_time\",IF(F6<=F7,\"past_time\",IF(C7>120,\"too_long\",IF(C8=TRUE,\"room_blocked\",IF(F9>0,\"overlap\",\"available\")))))",
+  "C14": "=SWITCH(C13,\"invalid_time\",IF(OR(F6<0,F7<0),\"Enter a valid start time and current time (HH:MM).\",IF(F8<0,\"Enter a positive whole number of minutes.\",\"Choose a time and duration that end by 24:00.\")),\"past_time\",\"Choose a start time later than now.\",\"too_long\",\"A booking can last at most 120 minutes.\",\"room_blocked\",Bookings!B2&\" is blocked.\",\"overlap\",\"Overlaps booking \"&INDEX(Bookings!B6:B7,F9)&\" (\"&TEXT(INDEX(Bookings!C6:C7,F9),\"hh:mm\")&\"–\"&TEXT(INDEX(Bookings!D6:D7,F9),\"hh:mm\")&\").\",\"available\",Bookings!B2&\" is available \"&TEXT(C6,\"hh:mm\")&\"–\"&IF(F8=1440,\"24:00\",TEXT(F8/1440,\"hh:mm\"))&\".\")"
+}

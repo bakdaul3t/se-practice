@@ -1,0 +1,143 @@
+{
+  "source": "Native Google Sheets connector, effective values from Checker!C12:C14.",
+  "bookingRange": "Bookings!B5:D9",
+  "cases": [
+    {
+      "id": "T1",
+      "inputs": [
+        "11:30",
+        "60",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": true,
+      "reasonCode": "available",
+      "message": "Room A-101 is available 11:30–12:30.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T2",
+      "inputs": [
+        "10:30",
+        "60",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": false,
+      "reasonCode": "overlap",
+      "message": "Overlaps booking B1 (10:00–11:00).",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T3",
+      "inputs": [
+        "11:30",
+        "60",
+        "TRUE",
+        "09:00"
+      ],
+      "isAvailable": false,
+      "reasonCode": "room_blocked",
+      "message": "Room A-101 is blocked.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T4",
+      "inputs": [
+        "11:30",
+        "0",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": false,
+      "reasonCode": "invalid_time",
+      "message": "Enter a positive whole number of minutes.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T5",
+      "inputs": [
+        "11:30",
+        "121",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": false,
+      "reasonCode": "too_long",
+      "message": "A booking can last at most 120 minutes.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T6",
+      "inputs": [
+        "08:00",
+        "30",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": false,
+      "reasonCode": "past_time",
+      "message": "Choose a start time later than now.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T7",
+      "inputs": [
+        "13:00",
+        "60",
+        "FALSE",
+        "09:00"
+      ],
+      "isAvailable": true,
+      "reasonCode": "available",
+      "message": "Room A-101 is available 13:00–14:00.",
+      "verdict": "PASS"
+    },
+    {
+      "id": "T8",
+      "before": {
+        "range": "Bookings!B5:D9",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "bookings",
+            "Start",
+            "End"
+          ],
+          [
+            "B1",
+            "10:00",
+            "11:00"
+          ],
+          [
+            "B2",
+            "14:00",
+            "15:00"
+          ]
+        ]
+      },
+      "after": {
+        "range": "Bookings!B5:D9",
+        "majorDimension": "ROWS",
+        "values": [
+          [
+            "bookings",
+            "Start",
+            "End"
+          ],
+          [
+            "B1",
+            "10:00",
+            "11:00"
+          ],
+          [
+            "B2",
+            "14:00",
+            "15:00"
+          ]
+        ]
+      },
+      "verdict": "PASS"
+    }
+  ]
+}
