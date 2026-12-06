@@ -1,0 +1,51 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Malik Bakdaulet"
+  student_id: "24B031913"
+  group: "16:00-19:00"
+  github: "bakdaul3t"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6.2"
+
+project:
+  name: "Expense Calculator"
+  language: "python"
+  origin: "own"
+  baseline_commit: "369fbf3"
+
+counts:
+  findings: 6
+  risks: 6
+  risks_confirmed: 4
+  exchanges: 3
+
+decision:
+  pattern: "not-warranted"
+  level: 0
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: "conditional"
+
+checker:
+  pass: 22
+  fail: 1
+  error: 0
+  commit: "18e7154"
+  known_fails: [L10]
+
+review_findings:
+  - "R1: Empty expense lists caused ZeroDivisionError before the fix."
+  - "R2: Negative expenses incorrectly increased the remaining budget."
+  - "R3: The original three unit tests did not cover important edge cases."
+  - "R6: Technical restrictions remain unverified because no background agent is configured."
+
+honesty:
+  baseline_unchanged: "yes"
+  review_was_read_only: "yes"
+  runs_unedited: "no"
+  no_secrets_or_personal_data: "no"
+  ai_usage_disclosed: "yes"
