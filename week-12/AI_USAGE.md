@@ -13,23 +13,19 @@ including anything an AI tool produced.
 | Codex | not displayed | Captured the live Google Sheets form and bookings, checked malformed input in the browser, and exported the native workbook to XLSX. | `evidence/lowcode-form.jpg`, `evidence/lowcode-bookings.jpg`, `evidence/lowcode-invalid-input.jpg`, `lowcode/smart-campus-google-sheets.xlsx`, `lowcode/README.md` |
 | Codex | not displayed | Wrote the revised Section 10 reflection and inserted it at the student’s request. The assignment requires this section to be written independently by the student. Also performed the final consistency, privacy, and checker review. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 
-**Review of the Task 3 changes (§4.4):** The student reviewed and approved the presented implementation decisions and changes during final review. The record does not establish that the student read every file before its initial acceptance.
+## Student review and approval
 
-**The contract and T1–T8's expected results were committed before either build:** yes (`ea31f8c`, before both builds)
+Malik Bakdaulet reviewed and approved the presented implementation changes and decisions (§4.4), test results (§6), security findings and risks (§8), comparison matrix (§9.1), three claims and their labels (§9.3), and recommendation (§9.4) on 2026-12-07.
 
-**No booking rule was changed to make one build pass:** Yes. Codex checked the final contract and expected results against the contract commit. The student approved the presented implementation and results.
+The approval covers the final review. The record does not establish that the student reviewed every changed file before initial acceptance. The student did not identify any AI-generated material they accepted without understanding it.
 
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes for both recorded builds
+## Verification performed by Codex
 
-**Scope of §8 tests:** Codex tested only the local practice app and the practice workbook through its authorized owner account. The student reviewed and approved the security findings. The approval does not attest to personal execution of those tests or establish personal ownership of the connected account.
+| Item | Evidence |
+| --- | --- |
+| Contract and booking rules | Commit `ea31f8c` records the contract and expected T1–T8 results before either build. Codex compared those entries with the final report and found them unchanged. |
+| Test results | Codex ran the tests on both builds. The PASS entries in §6 are observed outputs, and the Node.js summary in §4.2 is an unchanged excerpt from a real run. |
+| Security review | Codex tested the local practice app and the practice workbook through its authorized owner account. The student approved the findings. The record does not establish that the student executed the tests or personally owned the connected account. |
+| Comparison claims | Codex checked the evidence and proposed the three labels in §9.3. The student reviewed and approved all three claims and labels. |
 
-**Review of §9.3 claims:** Codex checked the underlying evidence and proposed the labels. The student reviewed and approved all three claims and their labels.
-
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** Yes. I used ChatGPT (GPT-6.2) for earlier guidance and Codex (model not displayed) for both implementations, verification, documentation, and drafting the Section 10 reflection. See the activity table above.
-
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** Yes. Codex executed the commands and reproduced the reported Node.js summary as an unchanged excerpt. The student reviewed and approved the results.
-
-**Anything I accepted from the AI without fully understanding it:** No specific item was identified in the student’s review approval. Individual understanding was not independently established.
-
-Approved by: Malik Bakdaulet
-Date: 2026-12-07
+The AI activity table records ChatGPT (GPT-6.2) and Codex (model not displayed), including Codex’s work on the Section 10 reflection.
