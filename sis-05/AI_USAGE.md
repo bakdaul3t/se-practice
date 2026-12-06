@@ -1,35 +1,48 @@
 # AI Usage Disclosure — SIS #05
 
-Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-You are responsible for the accuracy, testing and integrity of everything you submit,
-including anything an AI tool produced.
+AI use level: D — AI-integrated.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | read-only risk review (Task 4) | none — "do not modify files" |
-| | | | |
-| | | | |
+| ChatGPT | GPT-6.2 | Read-only risk review (Task 4) | None — read-only advisory mode |
+| ChatGPT | GPT-6.2 | Baseline project and unit test generation | expense.py, test_expense.py — manually copied by the student |
+| ChatGPT | GPT-6.2 | Agent instructions and pattern evaluation | AGENTS.md, report.md — manually edited by the student |
+| ChatGPT | GPT-6.2 | Risk assessment and mitigation proposals | expense.py, test_expense.py, report.md — manually edited by the student |
+| ChatGPT | GPT-6.2 | Report drafting and assignment guidance | report.md, AI_USAGE.md — manually edited by the student |
 
-**The risk review ran in a mode where the assistant could not modify files, and `git status` showed
-no change afterwards:** yes / no
+**The risk review ran in a mode where the assistant could not modify files, and git status showed no change afterwards:**
 
-**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:** yes / no
+The assistant had no direct access to the local repository. A separate git status check immediately after the review was not recorded.
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** yes / no
-<!-- Name anything you accepted without reading. -->
+**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:**
 
-**`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:**
-<!-- Say which. The brief asks you to disclose a pasted file. -->
+Yes, with unverified technical restrictions classified as plausible.
 
-**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
-written by me:** yes / no
+**Every change to project/ was reviewed by me as a diff before I accepted it:**
 
-**Every output in report.md was pasted from a real run, unedited:** yes / no
+The two mitigation diffs were inspected. A separate diff review for every initial project file was not recorded.
 
-**No real credentials, confidential data or personal data are anywhere in `sis-05/`:** yes / no
+**AGENTS.md:**
+
+I pasted it into the ChatGPT conversation.
+
+**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement, written by me:**
+
+No — ChatGPT assisted with drafting the weaknesses, risk labels, scores and decisions. I am responsible for reviewing and approving them. The reflection is written independently.
+
+**Every output in report.md was pasted from a real run, unedited:**
+
+The reported test results are based on real runs. Some failure outputs were shortened in the report, and personal directory paths were removed from the evidence file for privacy.
+
+**No real credentials, confidential data or personal data are anywhere in sis-05/:**
+
+No credentials or confidential data were intentionally included. Required student identification fields are included for submission purposes.
 
 **Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+Yes
 
-Signed: <your name>
-Date:
+[Complete this honestly after reviewing the code, risk scores and report.]
+
+Signed: Malik Bakdaulet
+
+Date: 2026-12-07

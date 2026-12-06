@@ -1,0 +1,16 @@
+test_R1_empty_expenses (test_expense.TestExpenseCalculator.test_R1_empty_expenses) ... ok
+test_R2_negative_expenses (test_expense.TestExpenseCalculator.test_R2_negative_expenses) ... ok
+test_average_expense (test_expense.TestExpenseCalculator.test_average_expense) ... ok
+test_remaining_budget (test_expense.TestExpenseCalculator.test_remaining_budget) ... ok
+test_total_expenses (test_expense.TestExpenseCalculator.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+Expense Calculator
+Budget: 100000 KZT
+Total expenses: 35000 KZT
+Remaining budget: 65000 KZT
+Average expense: 11666.67 KZT
+Syntax check passed
