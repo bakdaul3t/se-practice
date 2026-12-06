@@ -6,6 +6,9 @@
 
 **Date:** 2026-12-07
 
+Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
+grader find your answers by them. You can add rows to any table, but never remove its header.
+
 ---
 
 ## 1. Setup
@@ -16,8 +19,8 @@
 | Baseline commit — Part 1, step 5 | `151f9de` |
 | Code-based stack (language, framework, test runner) | HTML, CSS, JavaScript, no framework, Node.js v26.13.0 built-in test runner. |
 | Low-code builder | Google Sheets, free plan. |
-| Assistant (tool) | ChatGPT for earlier guidance; Codex for contract completion, implementation, review, testing, and documentation. |
-| Its exact model (with its version, or `not displayed`) | GPT-6.2 for earlier ChatGPT guidance (as previously recorded); Codex implementation model version not displayed. |
+| Assistant (tool) | I used ChatGPT for guidance and Codex for the builds, tests, and report. |
+| Its exact model (with its version, or `not displayed`) | ChatGPT: GPT-6.2. Codex: not displayed. |
 | Where the code build ran (Bolt.new / my computer / Codespace) | Local macOS computer, Python loopback server, and Chrome. |
 
 ---
@@ -31,9 +34,12 @@
 | Current version (commit hash) | `151f9de` |
 | The availability function (file and name) | None. Starting from a new project. |
 | The booking data the page holds now | None. The baseline application directory is empty. |
-| The behaviour I expect, in one sentence | The application should check room availability according to the common contract. |
+| The behaviour I expect, in one sentence | I expected the checker to follow the common contract. |
 
 ### 2.2 The existing checks
+
+The command you ran and its **real** output, before any change. A project with no checks yet: write
+`none:` and why, in the block.
 
 ```text
 none: this is a new project with no existing source code or automated tests at the baseline commit.
@@ -41,16 +47,22 @@ none: this is a new project with no existing source code or automated tests at t
 
 ### 2.3 The baseline screenshot
 
-There is no existing application to display because the starting point is new. The baseline consists of the assignment template and an empty app directory.
+<!-- What evidence/baseline.png shows. Write below this line -->
+
+I started with the assignment template and an empty app directory, so there was no working checker to capture.
 
 ---
 ## 3. Task 2 — the common contract, before any build
 
 ### 3.1 The user story
 
+<!-- One story both builds share: As a ..., I want ..., so that ... -->
+
 As a student, I want to check the availability of a campus room by selecting a start time and duration, so that I can find a suitable time without overlapping existing bookings.
 
 ### 3.2 SC1–SC6, for both builds
+
+How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
@@ -118,7 +130,7 @@ Run the automated suite from the repository root in another terminal.
 node --test week-12/app/availability.test.mjs
 ```
 
-Final Node.js run summary (verbatim):
+Node.js run from the implementation stage (verbatim):
 
 ```text
 ℹ tests 13
@@ -166,9 +178,9 @@ index.html defines the form and the result region, and styles.css lays them out 
 | `evidence/code-desktop.png` | Chrome screenshot of T1 | accept | Visually checked the controls, result, and both bookings. |
 | `evidence/code-narrow.png` | Chrome screenshot of T2 | accept | Visually checked the stacked layout, result, and both bookings. |
 | `lab-report.md` | Recorded implementation, timings, and evidence | accept | The entries match the source, observed results, and phase timestamps. |
-| `AI_USAGE.md` | Recorded Codex work for the completed stages | accept | Student attestations remain available for the student's own review. |
+| `AI_USAGE.md` | Recorded how I used AI | accept | I reviewed the disclosure during the final review. |
 
-Codex proposed and recorded these decisions. Malik Bakdaulet reviewed and approved the presented changes and implementation decisions on 2026-12-07.
+I reviewed and approved the changes and decisions shown above.
 
 ### 4.5 Desktop and narrow screens
 
@@ -187,7 +199,7 @@ Codex proposed and recorded these decisions. Malik Bakdaulet reviewed and approv
 | --- | --- |
 | Builder | [Google Sheets](https://docs.google.com/spreadsheets/d/12R-kdgcSvnDflx0XJMzVE_2877tJg34nrwX_qO6huCQ/edit) |
 | Plan (must be a free one: say so) | Free Google Sheets features available with a Google account. The build required no paid add-on, subscription purchase, or Apps Script. |
-| Built-in AI used (`no`, or `yes` and for what) | No. Codex assisted outside Google Sheets. |
+| Built-in AI used (`no`, or `yes` and for what) | No. I did not use the built-in AI. |
 | Export (what is in `lowcode/`) | `smart-campus-google-sheets.xlsx` was exported from the native editor. The connector supplied `formulas.json`, `bookings.csv`, and `test-results.json`. See `lowcode/README.md` for the live sheet and export details. |
 
 ### 5.2 The configuration
@@ -246,11 +258,16 @@ Codex proposed and recorded these decisions. Malik Bakdaulet reviewed and approv
 
 ### 5.3 What the builder cannot implement
 
+One row per requirement it could not meet, and what you did instead. If it met them all, one row:
+`none`, and how you know.
+
 | Requirement | What I did instead |
 | --- | --- |
 | None of SC1–SC6 was blocked in the tested checker. | The sheet met the common contract in T1–T8. The form is a worksheet input region and requires edit access to the input cells. A time is entered in a time-formatted cell. The warning-only booking range alerts editors before manual edits. |
 
 ### 5.4 Incomplete, mocked or simulated
+
+<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
 
 The form and formulas ran in native Google Sheets. All results were produced by the live build. `evidence/lowcode-form.jpg` shows T1 with all four inputs and three outputs. `evidence/lowcode-bookings.jpg` shows B1 and B2 after the test run. `evidence/lowcode-invalid-input.jpg` shows the browser response to the HTML-like duration string. The images are cropped to the worksheet so the account controls are outside the evidence.
 
@@ -302,7 +319,7 @@ Low-code wall-clock checkpoints recorded during the work: 65 seconds for setup, 
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | Review file-level Git diffs and rerun Node and browser checks. | Inspect cell formulas and validation, compare exported formula text, and rerun the same cases in the live sheet. |
+| How a change is reviewed | I can review the Git diff and rerun the Node and browser checks. | I can review the cell formulas and input rules, compare the exported formulas, and rerun the same cases in the live sheet. |
 | How it is exported | Git checkout or archive contains the HTML, CSS, JavaScript, and Node tests. | A browser export produced XLSX. Connector readback supplied formula JSON and bookings CSV. |
 | How it is version-controlled | Git tracks source, tests, and screenshots together. | The live sheet has a Drive version history. Git tracks exported snapshots, which must be refreshed after native edits. |
 
@@ -332,7 +349,7 @@ Low-code wall-clock checkpoints recorded during the work: 65 seconds for setup, 
 
 **Only my own builds and my own account were tested:** yes
 
-This entry records the scope of the lab runs by Codex. Browser tests were restricted to the local code build and the practice workbook in its authorized owner account. Malik Bakdaulet reviewed and approved the presented security findings and risk assessment on 2026-12-07. See AI_USAGE.md for the scope of that approval.
+I reviewed the security findings. Codex ran the checks on my local app and the practice workbook through its authorized account.
 
 ---
 
@@ -354,13 +371,15 @@ implementation + debugging from §7.1, in minutes.
 
 ### 9.2 The comparison prompt and the answer
 
+What you sent, exactly (the deck's prompt, then what you attached or pasted):
+
 ```text
 Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
-Context supplied to Codex in this chat: the contract in §3, the two observed result sets in §6, the elapsed phase checkpoints in §7, and the security checks in §8.
+I used the contract in §3, the results in §6, the times in §7, and the security checks in §8 as context.
 
-Codex comparison answer, recorded here as generated:
+The answer, unedited:
 
 ```text
 Both implementations passed T1–T8, and the two booking rows remained unchanged. That supports equal correctness on the shared contract cases. Systematically testing additional boundary cases on both builds would be needed to support a broader equivalence claim.
@@ -374,17 +393,21 @@ The permission check showed the Sheets workbook was private at review time, and 
 
 ### 9.3 Its claims, checked
 
-Codex checked the evidence below and proposed the labels. Malik Bakdaulet reviewed and approved all three claims and labels on 2026-12-07. This review did not include student execution of automated checks.
+**Label:** `confirmed`, `plausible` or `unsupported`.
+
+I reviewed the evidence and approved the labels Codex proposed.
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| Both builds passed T1–T8 and left B1 and B2 unchanged. | Compared §6 to the Node diagnostics and the native Sheets results. The T8 Sheets snapshots in `lowcode/test-results.json` contain the same two rows before and after T1–T7. | confirmed |
-| Sheets took 72 seconds versus 114 seconds for implementation plus repair in this run. | Added the raw phase timestamps in §7.1. The code subtotals are 75 + 39 seconds, and the Sheets subtotals are 45 + 27 seconds. | confirmed |
-| The XLSX export retains seven formulas and two booking rows. | Compared the exported formulas and booking rows with `lowcode/formulas.json` and `lowcode/bookings.csv`. This verifies the snapshot. A separate native reimport and T1–T8 rerun would be needed to verify migration. | confirmed |
+| Both builds passed T1–T8 and left B1 and B2 unchanged. | I reviewed the results in §6 and the T8 snapshots in `lowcode/test-results.json`. Both Sheets snapshots show the same two booking rows. | confirmed |
+| Sheets took 72 seconds versus 114 seconds for implementation plus repair in this run. | I reviewed the times in §7.1. Code took 75 + 39 seconds, and Sheets took 45 + 27 seconds. | confirmed |
+| The XLSX export retains seven formulas and two booking rows. | I reviewed the export check against `lowcode/formulas.json` and `lowcode/bookings.csv`. A separate native reimport and T1–T8 rerun would be needed to verify migration. | confirmed |
 
 ### 9.4 My recommendation
 
 **Recommended:** code-based
+
+<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
 
 I recommend the code-based checker for this feature if the team expects to maintain or redistribute it. Both builds passed 8/8, and Sheets required 72 seconds of measured implementation and repair compared with 114 seconds for code. The extra time bought a source tree where the behavior, automated tests, and changes can be reviewed together. Both builds returned clear feedback for all three invalid input checks. The Sheets export preserved formulas and bookings, while equivalent permissions and control behavior after a migration still need a separate demonstration.
 

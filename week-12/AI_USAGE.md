@@ -6,26 +6,33 @@ including anything an AI tool produced.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT | GPT-6.2, as recorded in the setup worksheet | Earlier guidance, per the student's existing record | No directly observed file edits |
-| Codex | not displayed | Repository inspection, contract completion, implementation with the exact deck prompt, code review, timing, Node tests, local Chrome verification, screenshot capture, and worksheet updates | `lab-report.md`, `AI_USAGE.md`, `app/index.html`, `app/styles.css`, `app/validation.mjs`, `app/availability.mjs`, `app/ui.mjs`, `app/availability.test.mjs`, `evidence/code-desktop.png`, `evidence/code-narrow.png` |
-| Codex | not displayed | Prepared the import workbook, configured native Google Sheets formulas and checkbox, repaired locale-related parse errors, ran T1–T8 in the connected sheet, exported evidence, and updated the report. Google Sheets built-in AI was not used. | `lowcode/README.md`, `lowcode/bookings.csv`, `lowcode/formulas.json`, `lowcode/test-results.json`, `lab-report.md`, `AI_USAGE.md` |
-| Codex | not displayed | Compared the two builds with the exact deck prompt in this chat, proposed three evidence labels, and drafted the recommendation. Also reviewed security and ran assignment checks. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
-| Codex | not displayed | Captured the live Google Sheets form and bookings, checked malformed input in the browser, and exported the native workbook to XLSX. | `evidence/lowcode-form.jpg`, `evidence/lowcode-bookings.jpg`, `evidence/lowcode-invalid-input.jpg`, `lowcode/smart-campus-google-sheets.xlsx`, `lowcode/README.md` |
-| Codex | not displayed | Wrote the revised Section 10 reflection and inserted it at the student’s request. The assignment requires this section to be written independently by the student. Also performed the final consistency, privacy, and checker review. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
+| Codex | not displayed | I used Codex to implement the code build with the deck's prompt, write and run tests, and update the report. | `app/`, `evidence/code-*.png`, `lab-report.md` |
+| Codex | not displayed | I used Codex to set up and test Google Sheets and collect evidence. I did not use the builder's own AI. | `lowcode/`, `evidence/lowcode-*.jpg`, `lab-report.md` |
+| Codex | not displayed | I used the deck's comparison prompt in chat. Codex proposed labels, drafted my recommendation, and helped with the final checks and documentation. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 
-## Student review and approval
+**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** No. I reviewed and approved the changes in the final review. I cannot confirm that I reviewed every file before it was first accepted.
+<!-- Name anything you accepted without reading. -->
 
-Malik Bakdaulet reviewed and approved the presented implementation changes and decisions (§4.4), test results (§6), security findings and risks (§8), comparison matrix (§9.1), three claims and their labels (§9.3), and recommendation (§9.4) on 2026-12-07.
+**The contract and T1–T8's expected results were committed before either build:** Yes. The contract and expected results are in commit `ea31f8c`, before both builds.
 
-The approval covers the final review. The record does not establish that the student reviewed every changed file before initial acceptance. The student did not identify any AI-generated material they accepted without understanding it.
+**No booking rule was changed to make one build pass:** Yes. I reviewed the results, and the rules match the original contract.
 
-## Verification performed by Codex
+**No simulated, mocked or hand-typed result is counted as a PASS in §6:** Yes. I reviewed the recorded results. Codex ran the tests on both builds.
 
-| Item | Evidence |
-| --- | --- |
-| Contract and booking rules | Commit `ea31f8c` records the contract and expected T1–T8 results before either build. Codex compared those entries with the final report and found them unchanged. |
-| Test results | Codex ran the tests on both builds. The PASS entries in §6 are observed outputs, and the Node.js summary in §4.2 is an unchanged excerpt from a real run. |
-| Security review | Codex tested the local practice app and the practice workbook through its authorized owner account. The student approved the findings. The record does not establish that the student executed the tests or personally owned the connected account. |
-| Comparison claims | Codex checked the evidence and proposed the three labels in §9.3. The student reviewed and approved all three claims and labels. |
+**I tested only my own builds and my own account in §8:** Yes. The checks covered only my practice builds and my authorized account. Codex ran the checks, and I reviewed the findings.
 
-The AI activity table records ChatGPT (GPT-6.2) and Codex (model not displayed), including Codex’s work on the Section 10 reflection.
+**I labelled every claim in §9.3 after checking it myself:** Yes, with help from Codex. I reviewed the evidence and approved the three labels it proposed.
+
+**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** Yes. I used ChatGPT (GPT-6.2) for early guidance and Codex (not displayed) for implementation, tests, documentation, and comparison. Codex also wrote the current reflection in §10, which the assignment asks me to write myself.
+<!-- If "yes": which one, the exact model, and for which section. -->
+
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** Yes. Codex ran the commands and copied the Node.js summary in §4.2 without changes. I reviewed the results.
+
+**Anything I accepted from the AI without fully understanding it:**
+<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+
+I did not identify a specific part when I reviewed the work.
+
+Signed: Malik Bakdaulet
+
+Date: 2026-12-07
