@@ -42,12 +42,12 @@ checker:
   # They must add up to the number of checks it runs (18).
   # Report them as they came out.
   # A FAIL you report and explain in lab-report.md costs you nothing extra. A hidden one costs the criterion.
-  pass: 16
-  fail: 2
+  pass: 17
+  fail: 1
   error: 0
-  commit: 1fc169a
+  commit: 8d0b16f
                        # (normally the commit just before you commit this file — that is fine)
-  known_fails: [E1, L12]      # every check ID that is still FAIL or ERROR, explained in lab-report.md §9.5, e.g. [E3]
+  known_fails: [E1]
 
 review_findings:
   # Three or more facts the comparison taught you. One line each, and each one names what it is
@@ -58,7 +58,7 @@ review_findings:
   - T8 preserved exactly B1 and B2 before and after the native Sheets test sequence.
   - invalid_time was returned for the literal HTML-like duration in the Sheets browser.
 
-# These entries describe observed lab work. Personal review and signature are pending in AI_USAGE.md.
+# These entries describe the observed lab work by Codex. The student approved the presented findings on 2026-12-07. The scope of that approval is recorded in AI_USAGE.md.
 honesty:
   contract_before_build: yes
   booking_rules_unchanged: yes

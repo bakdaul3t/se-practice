@@ -11,29 +11,25 @@ including anything an AI tool produced.
 | Codex | not displayed | Prepared the import workbook, configured native Google Sheets formulas and checkbox, repaired locale-related parse errors, ran T1–T8 in the connected sheet, exported evidence, and updated the report. Google Sheets built-in AI was not used. | `lowcode/README.md`, `lowcode/bookings.csv`, `lowcode/formulas.json`, `lowcode/test-results.json`, `lab-report.md`, `AI_USAGE.md` |
 | Codex | not displayed | Compared the two builds with the exact deck prompt in this chat, proposed three evidence labels, and drafted the recommendation. Also reviewed security and ran assignment checks. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 | Codex | not displayed | Captured the live Google Sheets form and bookings, checked malformed input in the browser, and exported the native workbook to XLSX. | `evidence/lowcode-form.jpg`, `evidence/lowcode-bookings.jpg`, `evidence/lowcode-invalid-input.jpg`, `lowcode/smart-campus-google-sheets.xlsx`, `lowcode/README.md` |
+| Codex | not displayed | Wrote the revised Section 10 reflection and inserted it at the student’s request. The assignment requires this section to be written independently by the student. Also performed the final consistency, privacy, and checker review. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** Pending student review.
-<!-- Name anything you accepted without reading. -->
+**Review of the Task 3 changes (§4.4):** The student reviewed and approved the presented implementation decisions and changes during final review. The record does not establish that the student read every file before its initial acceptance.
 
 **The contract and T1–T8's expected results were committed before either build:** yes (`ea31f8c`, before both builds)
 
-**No booking rule was changed to make one build pass:** Pending student review.
+**No booking rule was changed to make one build pass:** Yes. Codex checked the final contract and expected results against the contract commit. The student approved the presented implementation and results.
 
 **No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes for both recorded builds
 
-**I tested only my own builds and my own account in §8:** Pending student review.
+**Scope of §8 tests:** Codex tested only the local practice app and the practice workbook through its authorized owner account. The student reviewed and approved the security findings. The approval does not attest to personal execution of those tests or establish personal ownership of the connected account.
 
-**I labelled every claim in §9.3 after checking it myself:** Pending student review.
+**Review of §9.3 claims:** Codex checked the underlying evidence and proposed the labels. The student reviewed and approved all three claims and their labels.
 
-**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** Pending student review.
-<!-- If "yes": which one, the exact model, and for which section. -->
+**I used another assistant as well (to explain an error, to draft text in lab-report.md, …):** Yes. I used ChatGPT (GPT-6.2) for earlier guidance and Codex (model not displayed) for both implementations, verification, documentation, and drafting the Section 10 reflection. See the activity table above.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** Pending student review.
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** Yes. Codex executed the commands and reproduced the reported Node.js summary as an unchanged excerpt. The student reviewed and approved the results.
 
-**Anything I accepted from the AI without fully understanding it:**
-<!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+**Anything I accepted from the AI without fully understanding it:** No specific item was identified in the student’s review approval. Individual understanding was not independently established.
 
-Student review, final attestations, and signature are pending.
-
-Signed: <your name>
-Date:
+Approved by: Malik Bakdaulet
+Date: 2026-12-07

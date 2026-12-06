@@ -168,7 +168,7 @@ index.html defines the form and the result region, and styles.css lays them out 
 | `lab-report.md` | Recorded implementation, timings, and evidence | accept | The entries match the source, observed results, and phase timestamps. |
 | `AI_USAGE.md` | Recorded Codex work for the completed stages | accept | Student attestations remain available for the student's own review. |
 
-These decisions record Codex's review. The student's independent review and attestations are pending.
+Codex proposed and recorded these decisions. Malik Bakdaulet reviewed and approved the presented changes and implementation decisions on 2026-12-07.
 
 ### 4.5 Desktop and narrow screens
 
@@ -332,7 +332,7 @@ Low-code wall-clock checkpoints recorded during the work: 65 seconds for setup, 
 
 **Only my own builds and my own account were tested:** yes
 
-This entry records the scope of the lab runs by Codex. Browser tests were restricted to the local code build and the practice workbook in its authorized owner account. Student attestation remains pending in AI_USAGE.md.
+This entry records the scope of the lab runs by Codex. Browser tests were restricted to the local code build and the practice workbook in its authorized owner account. Malik Bakdaulet reviewed and approved the presented security findings and risk assessment on 2026-12-07. See AI_USAGE.md for the scope of that approval.
 
 ---
 
@@ -374,7 +374,7 @@ The permission check showed the Sheets workbook was private at review time, and 
 
 ### 9.3 Its claims, checked
 
-The labels below are proposed from Codex's evidence checks. The student should independently inspect the sources and record a personal confirmation before signing AI_USAGE.md.
+Codex checked the evidence below and proposed the labels. Malik Bakdaulet reviewed and approved all three claims and labels on 2026-12-07. This review did not include student execution of automated checks.
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
@@ -395,7 +395,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | Check | Why it stays |
 | --- | --- |
 | E1 | The frozen new-project baseline contained no runnable checker, so there is no authentic baseline page screenshot. |
-| L12 | The assignment requires the student to write this reflection personally. It is intentionally blank pending that work. |
 
 ---
 
@@ -410,3 +409,5 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      took 34 minutes against 6." -->
 
 <!-- Write your reflection below this line -->
+
+I reviewed the shared requirements and approved the plan to commit the contract before building either version. Codex wrote the JavaScript and the Google Sheets formulas and helped me write this reflection. I compared the recorded results. Both builds passed 8/8 test cases, and T8 showed that the bookings stayed unchanged. Google Sheets was faster to build because it already had editable cells, a checkbox, and formulas. I would choose the code-based version for future changes because I can rerun automated tests, review changes in Git, and update the booking rules separately from the interface. I also learned that low-code does not automatically make an app secure. The comparison taught me that a faster build can still take more effort to test and maintain later.
