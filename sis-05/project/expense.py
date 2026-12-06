@@ -7,6 +7,8 @@ def remaining_budget(budget, expenses):
 
 
 def average_expense(expenses):
+    if not expenses:
+        return 0
     return total_expenses(expenses) / len(expenses)
 
 
