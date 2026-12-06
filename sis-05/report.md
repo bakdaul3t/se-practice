@@ -1,11 +1,10 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Malik Bakdaulet
 
-Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
-grader find your answers by them. You can add rows to any table, but never remove its header.
+**Group:** 16:00-19:00
+
+**Date:** 2026-12-07
 
 ---
 
@@ -13,13 +12,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Expense Calculator — calculates total expenses, remaining budget and average expenses. |
+| Language and stack | Python 3, standard library, unittest. |
+| Where it comes from (my own / Smart Campus / other: say what) | A new educational project created with ChatGPT assistance for SIS 05. |
+| Baseline commit — the project brought in unchanged (§3 of the README) | `369fbf3` |
+| Assistant (tool) | ChatGPT |
+| Exact model (with its version, or `not displayed`) | GPT-6.2 |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | My MacBook, macOS, PyCharm terminal. |
 
 ---
 
@@ -27,110 +26,191 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ### 2.1 Repository map
 
-Real paths in `project/`.
-
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | `project/expense.py`, main() |
+| Modules | `project/expense.py` — expense calculation functions and console output. |
+| Dependencies (and where they are declared) | Python standard library only. No third-party dependencies. |
+| Tests | `project/test_expense.py` — three automated unit tests. |
+| Build / run scripts | Run directly using `python3 -B expense.py`. No separate build script. |
 
 ### 2.2 Commands
 
-At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** `yes` / `no`.
-**Result:** `pass`, `fail`, `missing` or `not run` (say why in the note).
+All commands were executed from `sis-05/project/`.
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| `python3 -B -m unittest -v` | test | yes | pass | All three tests passed. |
+| `python3 -B expense.py` | run | yes | pass | Correct output for the sample data. |
+| `python3 -B -c "import ast; from pathlib import Path; [ast.parse(p.read_text()) for p in Path('.').glob('*.py')]; print('Syntax check passed')"` | build | yes | pass | Syntax validation only, not a full build. |
+| Dedicated linter | lint | no | missing | No linter is configured. |
+| Dedicated type checker | type | no | missing | No type checker is configured. |
 
 ### 2.3 Baseline output
 
-The **real** output of the baseline test run (or of running the program, if there were no tests):
+```text
+test_average_expense (test_expense.TestExpenseCalculator.test_average_expense) ... ok
+test_remaining_budget (test_expense.TestExpenseCalculator.test_remaining_budget) ... ok
+test_total_expenses (test_expense.TestExpenseCalculator.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+```
+
+Application output:
 
 ```text
-(paste here)
+Expense Calculator
+Budget: 100000 KZT
+Total expenses: 35000 KZT
+Remaining budget: 65000 KZT
+Average expense: 11666.67 KZT
+```
+
+Syntax check output:
+
+```text
+Syntax check passed
 ```
 
 ### 2.4 Weaknesses and missing checks
 
-At least three. **Evidence:** a file and line, or a command and its output. **Kind:** `fact` (you saw
-it) or `assumption` (not yet shown).
-
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | Average calculation has no empty-list protection. | `project/expense.py`, lines 9–10. | fact |
+| 2 | Expense values are not validated before calculation. | `project/expense.py`, lines 1–6. | fact |
+| 3 | Unit tests cover normal inputs but not edge cases. | `project/test_expense.py`, lines 12–19. | fact |
+| 4 | Sample budget and expenses are hardcoded. | `project/expense.py`, lines 14–15. | fact |
+| 5 | No dedicated linter or type checker is configured in the project. | Baseline project directory listing. | fact |
 
 ### 2.5 Acceptance criteria
 
-Three to five things that must still be true after every change, and how you check each one.
-
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | Total expenses are calculated correctly for valid inputs. | `test_total_expenses` |
+| AC2 | Remaining budget equals the budget minus total expenses. | `test_remaining_budget` |
+| AC3 | Average expense is calculated correctly for a non-empty list of valid expenses. | `test_average_expense` |
+| AC4 | The application runs successfully with the original sample data. | `python3 -B expense.py` |
+| AC5 | All Python source files have valid syntax. | Python AST syntax validation. |
 
 ---
-
 ## 3. Task 2 — agent instructions
 
 ### 3.1 The file and how the assistant reads it
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | `project/AGENTS.md` |
+| Created or improved? | Created with ChatGPT assistance. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no, I pasted it |
+
+The assistant does not have automatic access to my local repository. The relevant instructions are provided manually in the ChatGPT conversation.
 
 ### 3.2 What it covers
 
-Where each topic is in the file (the heading, or the line).
-
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | Purpose |
+| Architecture | Architecture |
+| Setup | Setup |
+| Safe commands | Safe Commands |
+| Coding conventions | Coding Conventions |
+| Test expectations | Test Expectations |
+| Forbidden actions | Forbidden Actions |
+
+The instructions prohibit committing secrets, deploying to production, executing destructive commands and changing dependencies without human review.
 
 ---
-
 ## 4. Task 3 — a focused pattern decision
 
 ### 4.1 The maintainability problem
 
-<!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+In `project/expense.py`, lines 13–21, the `main()` function combines sample data, calculation calls and console output. This may make future changes more difficult if the application needs to support different input sources or output formats.
+
+However, the calculation functions are already separated and can be tested independently.
 
 ### 4.2 The pattern I evaluated
 
-<!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated the Strategy design pattern. This pattern allows different algorithms to be selected without changing the main application logic.
+
+It could be useful if the Expense Calculator needed multiple interchangeable algorithms for calculating expenses. However, the current application uses simple and fixed calculation rules.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
-<!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+The Strategy pattern is not necessary for this project because the calculation functions are already small, independent and easy to maintain. There are no interchangeable algorithms that require a Strategy implementation.
+
+Introducing additional classes or interfaces would increase complexity without providing a clear benefit.
+
+**Before:**
+
+```text
+expense.py
+├── total_expenses()
+├── remaining_budget()
+├── average_expense()
+└── main()
+```
+
+**After:**
+
+```text
+expense.py
+├── total_expenses()
+├── remaining_budget()
+├── average_expense()
+└── main()
+```
+
+The original structure remains unchanged. No source code refactoring was performed.
 
 ### 4.4 The acceptance criteria still hold
 
-The real output of the same checks, run after the decision:
+After the pattern decision, I repeated the same checks to verify that all acceptance criteria remained satisfied.
+
+**Unit test output:**
 
 ```text
-(paste here)
+test_average_expense (test_expense.TestExpenseCalculator.test_average_expense) ... ok
+test_remaining_budget (test_expense.TestExpenseCalculator.test_remaining_budget) ... ok
+test_total_expenses (test_expense.TestExpenseCalculator.test_total_expenses) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
 ```
 
----
+**Application output:**
 
+```text
+Expense Calculator
+Budget: 100000 KZT
+Total expenses: 35000 KZT
+Remaining budget: 65000 KZT
+Average expense: 11666.67 KZT
+```
+
+**Syntax check output:**
+
+```text
+Syntax check passed
+```
+
+| Acceptance criterion | Result |
+| --- | --- |
+| AC1 — Correct total expenses | PASS |
+| AC2 — Correct remaining budget | PASS |
+| AC3 — Correct average expense | PASS |
+| AC4 — Successful application execution | PASS |
+| AC5 — Valid Python syntax | PASS |
+
+All five acceptance criteria are satisfied. The original application behaviour remains unchanged. No refactoring was performed because the Strategy pattern was not warranted.
+
+---
 ## 5. Task 4 — read-only AI risk review
 
 ### 5.1 The review
