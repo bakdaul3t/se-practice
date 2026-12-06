@@ -1,4 +1,6 @@
 def total_expenses(expenses):
+    if any(expense < 0 for expense in expenses):
+        raise ValueError("Expenses cannot be negative")
     return sum(expenses)
 
 
