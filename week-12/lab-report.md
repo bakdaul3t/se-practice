@@ -185,35 +185,74 @@ These decisions record Codex's review. The student's independent review and atte
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | [Google Sheets](https://docs.google.com/spreadsheets/d/12R-kdgcSvnDflx0XJMzVE_2877tJg34nrwX_qO6huCQ/edit) |
+| Plan (must be a free one: say so) | Free Google Sheets features available with a Google account. The build required no paid add-on, subscription purchase, or Apps Script. |
+| Built-in AI used (`no`, or `yes` and for what) | No. Codex assisted outside Google Sheets. |
+| Export (what is in `lowcode/`) | `smart-campus-google-sheets.xlsx` was exported from the native editor. The connector supplied `formulas.json`, `bookings.csv`, and `test-results.json`. See `lowcode/README.md` for the live sheet and export details. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | `Checker!C6`, an editable time cell with HH:MM display and a format note. |
+| Duration control | `Checker!C7`, an editable minute-count cell. The calculation can return feedback for out-of-range input. |
+| Room-status control | `Checker!C8`, a native Boolean checkbox with strict validation. |
+| Current-time control | `Checker!C9`, an editable reference time, set to 09:00 for T1–T8. |
+| Bookings data (where B1 and B2 live) | `Bookings!B2` stores Room A-101. `Bookings!B6:D7` holds B1 and B2. Checks write only to the input range. The bookings tab uses a warning-only protected range. |
+| Availability workflow (the rules, in order) | F6:F9 convert times to whole minutes, compute the end and find the first strict overlap. C13 chooses invalid time, past time, too long, blocked, overlap, or available in order. C12 returns the Boolean and C14 provides the message. |
+| Expressions or scripts (paste each one) | The seven native formulas below were read from the final sheet. The sheet recalculates after each input edit. |
+
+**`Checker!F6`**
+
+```text
+=IFERROR(IF(AND(ISNUMBER(C6),C6>=0,C6<1,ABS(C6*1440-ROUND(C6*1440,0))<0.00000001),ROUND(C6*1440,0),-1),-1)
+```
+
+**`Checker!F7`**
+
+```text
+=IFERROR(IF(AND(ISNUMBER(C9),C9>=0,C9<1,ABS(C9*1440-ROUND(C9*1440,0))<0.00000001),ROUND(C9*1440,0),-1),-1)
+```
+
+**`Checker!F8`**
+
+```text
+=IFERROR(IF(AND(ISNUMBER(C7),C7=INT(C7),C7>0),F6+C7,-1),-1)
+```
+
+**`Checker!F9`**
+
+```text
+=IF(AND(F6<ROUND(Bookings!D6*1440,0),F8>ROUND(Bookings!C6*1440,0)),1,IF(AND(F6<ROUND(Bookings!D7*1440,0),F8>ROUND(Bookings!C7*1440,0)),2,0))
+```
+
+**`Checker!C12`**
+
+```text
+=C13="available"
+```
+
+**`Checker!C13`**
+
+```text
+=IF(OR(F6<0,F7<0,F8<0,F8>1440),"invalid_time",IF(F6<=F7,"past_time",IF(C7>120,"too_long",IF(C8=TRUE,"room_blocked",IF(F9>0,"overlap","available")))))
+```
+
+**`Checker!C14`**
+
+```text
+=SWITCH(C13,"invalid_time",IF(OR(F6<0,F7<0),"Enter a valid start time and current time (HH:MM).",IF(F8<0,"Enter a positive whole number of minutes.","Choose a time and duration that end by 24:00.")),"past_time","Choose a start time later than now.","too_long","A booking can last at most 120 minutes.","room_blocked",Bookings!B2&" is blocked.","overlap","Overlaps booking "&INDEX(Bookings!B6:B7,F9)&" ("&TEXT(INDEX(Bookings!C6:C7,F9),"hh:mm")&"–"&TEXT(INDEX(Bookings!D6:D7,F9),"hh:mm")&").","available",Bookings!B2&" is available "&TEXT(C6,"hh:mm")&"–"&IF(F8=1440,"24:00",TEXT(F8/1440,"hh:mm"))&".")
+```
 
 ### 5.3 What the builder cannot implement
 
-One row per requirement it could not meet, and what you did instead. If it met them all, one row:
-`none`, and how you know.
-
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| None of SC1–SC6 was blocked in the tested checker. | The sheet met the common contract in T1–T8. The form is a worksheet input region and requires edit access to the input cells. A time is entered in a time-formatted cell. The warning-only booking range alerts editors before manual edits. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+The form and formulas ran in native Google Sheets. All results were produced by the live build. `evidence/lowcode-form.jpg` shows T1 with all four inputs and three outputs. `evidence/lowcode-bookings.jpg` shows B1 and B2 after the test run. `evidence/lowcode-invalid-input.jpg` shows the browser response to the HTML-like duration string. The images are cropped to the worksheet so the account controls are outside the evidence.
 
 ---
 
@@ -224,14 +263,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | Available · `true` · `available` · 11:30–12:30 | PASS | Google Sheets stage pending. | NOT RUN |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · `false` · `overlap` · B1 10:00–11:00 | PASS | Google Sheets stage pending. | NOT RUN |
-| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable · `false` · `room_blocked` · Room A-101 is blocked. | PASS | Google Sheets stage pending. | NOT RUN |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable · `false` · `invalid_time` · Enter a positive whole number of minutes. | PASS | Google Sheets stage pending. | NOT RUN |
-| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable · `false` · `too_long` · A booking can last at most 120 minutes. | PASS | Google Sheets stage pending. | NOT RUN |
-| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable · `false` · `past_time` · Choose a start time later than now. | PASS | Google Sheets stage pending. | NOT RUN |
-| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | Available · `true` · `available` · 13:00–14:00 | PASS | Google Sheets stage pending. | NOT RUN |
-| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | B1 10:00–11:00 and B2 14:00–15:00 · unchanged | PASS | Google Sheets stage pending. | NOT RUN |
+| T1 | 11:30, 60 min | Available · `available` | Available · `true` · `available` · 11:30–12:30 | PASS | `true` · `available` · Room A-101 is available 11:30–12:30. | PASS |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Unavailable · `false` · `overlap` · B1 10:00–11:00 | PASS | `false` · `overlap` · Overlaps booking B1 (10:00–11:00). | PASS |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · `room_blocked` | Unavailable · `false` · `room_blocked` · Room A-101 is blocked. | PASS | `false` · `room_blocked` · Room A-101 is blocked. | PASS |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Unavailable · `false` · `invalid_time` · Enter a positive whole number of minutes. | PASS | `false` · `invalid_time` · Enter a positive whole number of minutes. | PASS |
+| T5 | 11:30, 121 min | validation error · `too_long` | Unavailable · `false` · `too_long` · A booking can last at most 120 minutes. | PASS | `false` · `too_long` · A booking can last at most 120 minutes. | PASS |
+| T6 | 08:00, 30 min | validation error · `past_time` | Unavailable · `false` · `past_time` · Choose a start time later than now. | PASS | `false` · `past_time` · Choose a start time later than now. | PASS |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · `available` | Available · `true` · `available` · 13:00–14:00 | PASS | `true` · `available` · Room A-101 is available 13:00–14:00. | PASS |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · `unchanged` | B1 10:00–11:00 and B2 14:00–15:00 · unchanged | PASS | B1 10:00–11:00 and B2 14:00–15:00 · unchanged before and after T1–T7 | PASS |
 
 ---
 
@@ -243,27 +282,29 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | 0 | |
-| Implementation | 1 | |
-| Debugging | 1 | |
-| Testing | 0 | |
+| Setup | 0 | 1 |
+| Implementation | 1 | 1 |
+| Debugging | 1 | 0 |
+| Testing | 0 | 1 |
 
 Code-based wall-clock checkpoints recorded during the work, rounded to the nearest whole minute in the table. Initial setup and the pre-build contract checkpoint took 27 seconds together. Initial implementation took 75 seconds after that checkpoint. Debugging and review took 39 seconds, including preparing the clean Chrome retest after the sandbox blocked the initial launch. The initial and final test windows took 24 seconds total, including screenshot inspection. Time spent planning in the preceding chat and writing the report is excluded. A rounded zero represents an interval under 30 seconds.
+
+Low-code wall-clock checkpoints recorded during the work: 65 seconds for setup, including integration access and tool preparation, 45 seconds for workbook authoring, import, and initial native configuration, 27 seconds for repairing the locale-related formula parse errors and verifying the repair, and 36.748 seconds for the live T1–T8 sequence and default input restoration. The table uses the nearest whole minute. Screenshot access, export, and report writing are outside the timed functional testing window. The code suite’s 67.124667 ms is Node’s runner duration from the implementation-stage run. The 36.748-second Sheets measurement includes connector requests, server recalculation, both booking reads, and input restoration. These durations measure different scopes and do not establish which runtime is faster.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 0/8 (pending) |
-| Unresolved defects (a number) | 0 observed in the code checks run | Pending |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 | 8/8 |
+| Unresolved defects (a number) | 0 | 0 |
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Review file-level Git diffs and rerun Node and browser checks. | Inspect cell formulas and validation, compare exported formula text, and rerun the same cases in the live sheet. |
+| How it is exported | Git checkout or archive contains the HTML, CSS, JavaScript, and Node tests. | A browser export produced XLSX. Connector readback supplied formula JSON and bookings CSV. |
+| How it is version-controlled | Git tracks source, tests, and screenshots together. | The live sheet has a Drive version history. Git tracks exported snapshots, which must be refreshed after native edits. |
 
 ### 7.4 Measured or impression
 
@@ -271,8 +312,8 @@ Code-based wall-clock checkpoints recorded during the work, rounded to the neare
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Both builds passed 8/8. The measured implementation and repair intervals totalled 114 seconds for code and 72 seconds for Sheets. Adding the separately rounded phase entries required by the matrix gives 2 and 1 minutes. | measured |
+| The form-style sheet feels easy to adjust for a small demo. I would expect reviewing the same rules across cells to become harder as the workflow grows. | impression |
 
 ---
 
@@ -282,16 +323,16 @@ Code-based wall-clock checkpoints recorded during the work, rounded to the neare
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | Reviewed DOM writes and tested invalid duration values | ok | | `ui.mjs` uses `textContent`. The Chrome number field sanitized nonnumeric strings, and the validator also rejected raw malformed values in the Node tests. |
-| Permissions and public sharing | Verified the test server bind address | ok | | The local server was bound to `127.0.0.1`. |
-| Secrets | Reviewed new application source and both screenshots | ok | | The source and captures contain fictional room data and local asset references. |
-| Connector access | Reviewed scripts for external requests and storage | n/a | | The app has no connectors or external data sources. |
-| Dependency and platform updates (SCA) | Inspected module imports and the build layout | n/a | | No package dependencies or lockfile. Node uses built-in test modules. Chrome, Python, and Node are host tools. |
-| Safe manual runtime checks (DAST) | Exercised invalid duration values through the running form using local Chrome automation | ok | | `abc`, `-5`, and `<img src=x onerror=alert(1)>` all returned `invalid_time`. No generated image, dialog, or runtime exception was observed. |
+| Input validation and output handling | Checked malformed durations and how each build displays feedback. | ok | ok | Code uses `textContent` in `app/ui.mjs`. Its number control sanitizes nonnumeric input, and the Node tests also exercise raw malformed values. Sheets displayed the HTML-like input as literal text and returned FALSE, `invalid_time`, and a whole-minute message. |
+| Permissions and public sharing | Checked the server bind address and the sheet’s Drive permission metadata. | ok | ok | Code was served on `127.0.0.1` during testing. Drive reported `shared: false` with one owner permission and no public or link grant. The warning on the booking range is guidance for an editor, not access control. |
+| Secrets | Inspected app source, captured evidence, and the XLSX XML archive. | ok | ok | App resources are local and the examples use fictional data. Screenshots exclude account controls. The XLSX contains no core author metadata or Gmail address in its XML. No credentials were required in app source or sheet formulas. |
+| Connector access | Read the scripts and all seven sheet formulas and inspected the export for external links. | n/a | n/a | The app has no external data connectors. Sheet formulas reference only local cells and the Bookings tab. The authorized Drive connector was used for build and test automation under the connected owner account. It is not a runtime dependency of the sheet. |
+| Dependency and platform updates (SCA) | Checked imports, manifests, and the exported workbook structure. | n/a | n/a | The code uses browser APIs and Node built-ins, with no npm or pip application packages, so package SCA has no manifest to audit. The local operator updates Chrome, Node, and Python. Google manages the hosted Sheets runtime, and there are no Apps Script or add-on dependencies to audit. |
+| Safe manual runtime checks (DAST) | Submitted `abc`, `-5`, and `<img src=x onerror=alert(1)>` to the two practice builds. | ok | ok | Local Chrome automation submitted all three inputs and saw `invalid_time` with no inserted image, dialog or runtime exception. The three Sheets checks were repeated in the browser and returned FALSE and `invalid_time`, with no dialog observed. See `evidence/lowcode-invalid-input.jpg`. Restoring 60 minutes returned `available`. |
 
 **Only my own builds and my own account were tested:** yes
 
-Only the local code build was tested during this stage. No account was used.
+This entry records the scope of the lab runs by Codex. Browser tests were restricted to the local code build and the practice workbook in its authorized owner account. Student attestation remains pending in AI_USAGE.md.
 
 ---
 
@@ -304,42 +345,48 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 | 8/8 | §6 and `lowcode/test-results.json`. T8 verified the two fixed booking rows. |
+| Build and repair time | 2 min | 1 min | Sum of the rounded phase entries in §7.1. Raw measured subtotals were 114 and 72 seconds, respectively. |
+| Customization | Separate layout, browser controls, validation and decision modules. | Configurable cell formatting and checkbox, with formula-driven feedback. | `app/` sources and the live workbook formula and layout captures. |
+| Security controls | Loopback scope in the test launch, restrictive CSP and plain-text output. | Private owner-only sharing at review time, literal input rendering, and a warning-only booking range. | §8, `app/index.html`, `app/ui.mjs`, and the invalid input screenshot. |
+| Versioning / portability | Git tracks source and automated tests. Runs on a local static server. | Git holds the XLSX and text snapshots. Formulas were preserved in the export, while native permissions and checkbox behavior must be verified again after migration. | §7.3 and spot checks of all seven formulas and two booking rows in the XLSX. |
+| Ongoing cost | No paid dependencies or hosting used for the local build. | No paid Sheets feature or add-on was used. | Build configuration and §5.1. Ongoing maintenance hours and future service pricing were outside the measurement. |
 
 ### 9.2 The comparison prompt and the answer
 
-What you sent, exactly (the deck's prompt, then what you attached or pasted):
-
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
 
-The answer, unedited:
+Context supplied to Codex in this chat: the contract in §3, the two observed result sets in §6, the elapsed phase checkpoints in §7, and the security checks in §8.
+
+Codex comparison answer, recorded here as generated:
 
 ```text
-(paste here)
+Both implementations passed T1–T8, and the two booking rows remained unchanged. That supports equal correctness on the shared contract cases. Systematically testing additional boundary cases on both builds would be needed to support a broader equivalence claim.
+
+The code separates input validation, booking decisions, and presentation into files and stores the tests in Git. The Sheets build concentrates its logic in seven formulas and offers a compact editable interface. The Sheets implementation and repair phase was shorter in this run: 72 seconds versus 114 seconds from wall-clock checkpoints. That single observation does not establish total lifecycle cost or maintenance effort. Time the same later rule change, including review and retesting, on both builds to test that assumption.
+
+The XLSX export retains seven formulas and the two booking rows. Full portability is unverified. Import the export in the intended destination and rerun T1–T8, inspect the checkbox, and check the permissions before claiming parity. Neither build used paid features for this lab. Future hosting charges or paid feature requirements would need evidence from an actual deployment or billing record.
+
+The permission check showed the Sheets workbook was private at review time, and the browser rendered the HTML-like input as literal text. The local code build used text output, a content policy, and a loopback test server. The tests do not establish production security. Verify sharing again using a signed-out session if access changes, and check network exposure and response policies if the code is deployed. The warning-only booking range does not enforce an editor boundary. Verify that boundary with a non-owner editor if the workbook is ever shared.
 ```
 
 ### 9.3 Its claims, checked
 
-**Label:** `confirmed`, `plausible` or `unsupported`.
+The labels below are proposed from Codex's evidence checks. The student should independently inspect the sources and record a personal confirmation before signing AI_USAGE.md.
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Both builds passed T1–T8 and left B1 and B2 unchanged. | Compared §6 to the Node diagnostics and the native Sheets results. The T8 Sheets snapshots in `lowcode/test-results.json` contain the same two rows before and after T1–T7. | confirmed |
+| Sheets took 72 seconds versus 114 seconds for implementation plus repair in this run. | Added the raw phase timestamps in §7.1. The code subtotals are 75 + 39 seconds, and the Sheets subtotals are 45 + 27 seconds. | confirmed |
+| The XLSX export retains seven formulas and two booking rows. | Compared the exported formulas and booking rows with `lowcode/formulas.json` and `lowcode/bookings.csv`. This verifies the snapshot. A separate native reimport and T1–T8 rerun would be needed to verify migration. | confirmed |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+I recommend the code-based checker for this feature if the team expects to maintain or redistribute it. Both builds passed 8/8, and Sheets required 72 seconds of measured implementation and repair compared with 114 seconds for code. The extra time bought a source tree where the behavior, automated tests, and changes can be reviewed together. Both builds returned clear feedback for all three invalid input checks. The Sheets export preserved formulas and bookings, while equivalent permissions and control behavior after a migration still need a separate demonstration.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -347,7 +394,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | The frozen new-project baseline contained no runnable checker, so there is no authentic baseline page screenshot. |
+| L12 | The assignment requires the student to write this reflection personally. It is intentionally blank pending that work. |
 
 ---
 
