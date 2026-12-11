@@ -1,0 +1,13 @@
+test_T1_normal_available (__main__.TestInventory.test_T1_normal_available) ... ok
+test_T2_normal_insufficient (__main__.TestInventory.test_T2_normal_insufficient) ... ok
+test_T3_boundary_exact_stock (__main__.TestInventory.test_T3_boundary_exact_stock) ... ok
+test_T4_boundary_zero_stock (__main__.TestInventory.test_T4_boundary_zero_stock) ... ok
+test_T5_invalid_quantity (__main__.TestInventory.test_T5_invalid_quantity) ... ok
+test_T6_repeated_request (__main__.TestInventory.test_T6_repeated_request) ... ok
+test_T7_unknown_product (__main__.TestInventory.test_T7_unknown_product) ... ok
+test_T8_corrupted_stock (__main__.TestInventory.test_T8_corrupted_stock) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.000s
+
+OK

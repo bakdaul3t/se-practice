@@ -163,16 +163,20 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | P001, quantity 3 | AVAILABLE | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T2 | normal | P001, quantity 11 | INSUFFICIENT_STOCK | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T3 | boundary | P001, quantity 10 | AVAILABLE | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T4 | boundary | P004, quantity 1 | INSUFFICIENT_STOCK | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T5 | invalid | P001, quantity 0 | INVALID_INPUT | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T6 | repeated | P002, quantity 5, twice | AVAILABLE both times; stock remains 25 | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T7 | error | P999, quantity 2 | PRODUCT_NOT_FOUND | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-| T8 | error | P001, quantity 3, stock temporarily set to -1 | SYSTEM_ERROR | Pending implementation | NOT RUN | Pending implementation | NOT RUN |
-
+| T1 | normal | P001, quantity 3 | AVAILABLE | AVAILABLE | PASS | AVAILABLE | PASS |
+| T2 | normal | P001, quantity 11 | INSUFFICIENT_STOCK | INSUFFICIENT_STOCK | PASS | INSUFFICIENT_STOCK | PASS |
+| T3 | boundary | P001, quantity 10 | AVAILABLE | AVAILABLE | PASS | AVAILABLE | PASS |
+| T4 | boundary | P004, quantity 1 | INSUFFICIENT_STOCK | INSUFFICIENT_STOCK | PASS | INSUFFICIENT_STOCK | PASS |
+| T5 | invalid | P001, quantity 0 | INVALID_INPUT | INVALID_INPUT | PASS | INVALID_INPUT | PASS |
+| T6 | repeated | P002, quantity 5, twice | AVAILABLE twice; stock remains 25 | AVAILABLE twice; stock remains 25 | PASS | AVAILABLE twice; stock remains 25 | PASS |
+| T7 | error | P999, quantity 2 | PRODUCT_NOT_FOUND | PRODUCT_NOT_FOUND | PASS | PRODUCT_NOT_FOUND | PASS |
+| T8 | error | P001, quantity 3, stock set to -1 | SYSTEM_ERROR | SYSTEM_ERROR | PASS | SYSTEM_ERROR | PASS |
 ---
+- Code-based: 8/8 PASS.
+- Low-code: 8/8 PASS.
+- Failed tests: 0.
+- Simulated tests: 0.
+- Tests not run: 0.
 
 ## 6. Task 5 — agentic code review
 
