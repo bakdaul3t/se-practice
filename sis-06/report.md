@@ -758,11 +758,22 @@ or personal information.
 ### 8.1 Time, in minutes
 
 | Phase | Code-based | Low-code |
-| --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| --- |------------|---------|
+| Setup | 20         | 10      |
+| Implementation | 20         | 10      |
+| Debugging | 10         | 5       |
+| Testing | 5          | 5       |
+
+Additional shared activities:
+
+- Requirements and test planning: 15 minutes.
+- Code-based development: 20 minutes.
+- Low-code development: 10 minutes.
+- Common testing: 5 minutes.
+- Agentic review and fixes: 15 minutes.
+- Security assessment: 10 minutes.
+
+Total recorded time: 75 minutes.
 
 ### 8.2 Comparison matrix
 
@@ -770,19 +781,29 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 8/8 | Section 5; both implementations passed all common test cases. |
+| Customization | High; logic and validation can be extended independently. | Limited by spreadsheet formulas and platform features. | Python modules and Google Sheets formula in B5. |
+| Maintainability | Separate modules, automated tests and readable Git diffs. | Complex formula combines several rules in one cell. | code/logic.py, code/validation.py, lowcode/README.md. |
+| Security controls | Input validation, exception handling and static analysis. | Restricted sharing and formula-based validation. | evidence/sast-bandit.txt, evidence/dast-results.txt, evidence/lowcode-permissions.png. |
+| Portability / versioning | Python source files are portable and easy to track in Git. | XLSX export available, but Excel compatibility is unverified. | Git commits and lowcode/inventory-stock-checker.xlsx. |
+| Cost | Free; Python standard library. | Free personal Google account. | No paid services or subscriptions used. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
-<!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+Although the low-code implementation was completed faster,
+I selected the code-based approach because it provides
+better maintainability, customization and automated testing.
 
+Both implementations passed 8/8 common test cases.
+However, the Python version supports separate validation
+and business logic modules, Git-based change tracking,
+security analysis and automated regression tests.
+
+For future improvements, these advantages are more
+important than the initial development time saved by
+Google Sheets.
 ---
 
 ## 9. Task 8 — final engineering decision
@@ -791,20 +812,27 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | F3: duplicated product information; F4: incomplete validation test coverage; F5: invalid inventory container; F6: unhandled input interruption; F7: missing CLI integration coverage in the original tests. |
+| Fixes | F5 fixed using a Mapping type check. F6 fixed by handling EOFError and KeyboardInterrupt. Two regression tests were added. |
+| Remaining limitations | Duplicated product information, incomplete validation and CLI test coverage, unverified cross-platform quantity parsing and Excel compatibility. |
+| Residual security risks | Accidental inventory modification, editable spreadsheet formulas and limited security testing coverage. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
-<!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
-     Then at least 30 words: why, naming the findings or test cases it rests on. -->
+Both implementations passed all eight common test cases.
+The Python implementation also passed two additional
+regression tests after fixing F5 and F6.
 
-<!-- Write your justification below this line -->
+Bandit identified no security issues, and all nine
+dynamic security checks passed. However, remaining
+maintainability issues, incomplete test coverage and
+spreadsheet integrity risks must be considered.
 
+The application is suitable for a small fictional
+inventory demonstration, but not for production use
+without further testing and security improvements.
 ---
 
 ## 10. Reflection
@@ -815,9 +843,18 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
      Worth everything: "Claude (claude-sonnet-5-5) found that seats=2.5 was accepted (finding 1,
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
-<!-- Write your reflection below this line -->
+<!-- Write your reflection below this line -->During this assignment, I learned the practical differences between code-based and low-code development. I built the same inventory checking feature using Python and Google Sheets. The low-code version was faster to implement, but the Python version provided more control over the application logic and testing.
 
-**Next improvement:**
+One difficulty was configuring the Google Sheets formula. The first formula did not work, so I had to troubleshoot it. This showed me that low-code development is not always as simple as it seems.
+
+The AI code review helped identify problems that were not detected by the original eight tests. I reproduced two errors, applied the suggested fixes and successfully passed ten automated tests. I also learned how to apply SAST, DAST and SCA to a small application.
+
+I understood that AI-generated code should not be trusted without verification. Running tests and inspecting changes are important responsibilities of a developer.
+
+Overall, I prefer the code-based approach because it provides better flexibility, maintainability and testing opportunities. However, I would consider low-code development for simple applications that need to be created quickly with limited resources.
+
+**Next improvement:**Expand automated test coverage to include more invalid
+input formats and end-to-end command-line tests.
 
 ---
 
