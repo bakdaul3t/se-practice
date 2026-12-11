@@ -1,0 +1,14 @@
+sis-06/code/logic.py:1:from collections.abc import Mapping
+sis-06/code/logic.py:3:from validation import validate_input
+sis-06/code/main.py:1:from inventory import INVENTORY
+sis-06/code/main.py:2:from logic import check_stock
+sis-06/code/validation.py:1:import re
+sis-06/tests/test_inventory.py:1:import sys
+sis-06/tests/test_inventory.py:2:import unittest
+sis-06/tests/test_inventory.py:3:import subprocess
+sis-06/tests/test_inventory.py:4:from pathlib import Path
+sis-06/tests/test_inventory.py:10:from inventory import INVENTORY
+sis-06/tests/test_inventory.py:11:from logic import check_stock
+sis-06/tests/security_checks.py:1:import subprocess
+sis-06/tests/security_checks.py:2:import sys
+sis-06/tests/security_checks.py:3:from pathlib import Path

@@ -1,0 +1,54 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Malik Bakdaulet"
+  student_id: "24B031913"
+  group: "16:00-19:00"
+  github: "bakdaul3t"
+
+assistant:
+  tool: "ChatGPT"
+  model: "GPT-6.2"
+
+app:
+  name: "Inventory Stock Checker"
+  language: "python"
+  lowcode_platform: "Google Sheets"
+  starting_version: "new"
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 7
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: "e6601fe"
+  known_fails: []
+
+review_findings:
+  - "Finding 3: code/main.py and code/inventory.py contain duplicated product IDs - confirmed."
+  - "Finding 4: T5 does not cover all invalid input categories - confirmed."
+  - "Finding 5: code/logic.py raised TypeError when inventory was None - confirmed and fixed."
+  - "Finding 6: code/main.py raised EOFError when input was closed - confirmed and fixed."
+  - "Finding 7: T1-T8 originally tested business logic without CLI integration - confirmed."
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: yes
+  ai_usage_disclosed: yes
