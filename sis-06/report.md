@@ -687,10 +687,10 @@ Test results: evidence/code-retest-results.txt
 
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | Fictional inventory data, stock availability results, Python source code and spreadsheet formulas. |
+| Trust boundaries | User input enters the Python application or Google Sheets. Input must be validated before inventory lookup. |
+| Attack surfaces | Command-line input, spreadsheet input cells, editable inventory cells, spreadsheet sharing settings and AI-assisted development. |
+| Likely misuse | Invalid quantities, malformed product IDs, corrupted inventory values, accidental formula modification and unauthorized spreadsheet editing. |
 
 ### 7.2 Inspection
 
@@ -698,24 +698,58 @@ Test results: evidence/code-retest-results.txt
 
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | Product ID validation, quantity validation and error handling. | ok | All nine dynamic security checks passed. evidence/dast-results.txt |
+| Injection or XSS | SQL injection strings, XSS strings, shell metacharacters and path traversal strings. | ok | All tested strings returned INVALID_INPUT. evidence/dast-results.txt |
+| Permissions | Python application operations and editable spreadsheet cells. | issue | The Python application does not require privileged operations. Spreadsheet inventory and formula cells remain editable by the owner. |
+| Public sharing | Google Sheets general access settings. | ok | General access is Restricted. Only the owner is listed. |
+| Secrets | Python source code and fictional inventory data. | ok | No credentials, API keys or sensitive data identified in the reviewed source code. |
+
+Sharing settings evidence: evidence/lowcode-permissions.png
 
 ### 7.3 SAST, DAST and SCA
 
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Static analysis examines source code for potential security weaknesses without running the application. | Bandit 1.9.4 scanned the Python application in code/. | 56 lines scanned. 0 low, 0 medium and 0 high severity issues. No files skipped. evidence/sast-bandit.txt |
+| DAST | Dynamic analysis examines application behaviour while it is running. | Executed nine security-oriented input tests using security_checks.py against the local command-line application. | 9/9 PASS. All tested inputs returned INVALID_INPUT without unexpected errors. evidence/dast-results.txt |
+| SCA | Software composition analysis identifies software dependencies and associated security risks. | Manually inspected imports in the application and test files. | No third-party application dependencies identified. Only standard-library and local modules are used. evidence/sca-imports.txt |
+
+### Security testing limitations
+
+Bandit did not identify any issues, but this does not prove
+that the application is completely secure.
+
+The dynamic checks were limited to the local command-line
+application and selected input cases. A dedicated DAST
+scanner was not used.
+
+SCA was performed through manual dependency inspection,
+not through a vulnerability database scan. Python runtime
+and Google Sheets platform vulnerabilities were not assessed.
+
+Bandit was installed in a separate virtual environment
+and is not an application dependency.
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
-     user types could reach a model as instructions. Write below this line -->
+     user types could reach a model as instructions. Write below this line -->ChatGPT received the Python source code, test cases and
+terminal outputs through the conversation. It did not
+have direct access to my local repository during the
+read-only review. I manually executed commands, inspected
+the suggested changes and applied the fixes in PyCharm.
+
+The application does not contain an integrated AI model.
+Product IDs and quantities are processed as ordinary
+input data, so there is no direct runtime prompt-injection
+path to a language model. However, malicious instructions
+inside source code comments, external documentation or
+tool outputs could influence a coding assistant.
+
+To reduce this risk, I treat external content as untrusted
+data, restrict assistant permissions, review generated
+commands before execution and avoid exposing credentials
+or personal information.
 
 ---
 

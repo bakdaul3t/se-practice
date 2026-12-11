@@ -1,0 +1,38 @@
+SQL injection string: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+XSS string: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Shell metacharacters: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Path traversal string: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Oversized quantity: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Negative quantity: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Non-numeric quantity: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Empty product ID: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+Long product ID: PASS
+  Output: ['Enter product ID: Enter quantity: Result: INVALID_INPUT']
+  Exit code: 0
+  Errors: None
+
+Security checks: 9/9 PASS
