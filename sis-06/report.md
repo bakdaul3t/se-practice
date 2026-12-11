@@ -120,33 +120,38 @@ python3 main.py
 
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
-
+| Platform | Google Sheets |
+| Plan (`free` and its name) | Free personal Google account |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | inventory-stock-checker.xlsx |
 ### 4.2 Configuration
 
 How each part of the contract (§2.3) is configured in the builder.
 
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | B3 contains the product ID and B4 contains the requested quantity. |
+| Rules | The formula validates the product ID format, quantity range, product existence and stock validity. |
+| Outputs | B5 displays one of the five defined result statuses. |
+| Sample data | A7:C10 contains four fictional products with predefined stock quantities. |
+| Expressions | IF, IFERROR, AND, REGEXMATCH, ISNUMBER, INT, COUNTIF, LET and VLOOKUP. |
 
 ### 4.3 Restrictions and workarounds
 
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| Formula syntax depends on regional settings. | Use the appropriate argument separator for the spreadsheet locale. |
+| Complex formulas are harder to maintain than separate Python modules. | Use named cell locations and document the formula logic. |
+| Spreadsheet users can accidentally modify inventory data or formulas. | Highlight input cells and document which cells should be edited. |
+| Exported formulas may behave differently in Excel. | Use Google Sheets as the primary execution environment. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
-     "None" only if it is true. Write below this line -->
+     "None" only if it is true. Write below this line -->No simulated or mocked functionality is used. All result
+statuses are calculated using Google Sheets formulas.
+Compatibility of the exported XLSX file with Microsoft
+Excel has not been verified.
 
 ---
 
