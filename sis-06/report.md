@@ -582,13 +582,12 @@ evidence names a file in `code/` or a test case (T1…).
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Inconsistent quantity parsing | correctness | Python int conversion | plausible | Both 0_3 and +3 return 3. Low-code differences are not verified. |
-| 2 | Mutable inventory | security | code/inventory.py | plausible | Mutable dictionary, but no unintended modification observed. |
-| 3 | Duplicated product IDs | maintainability | code/main.py and code/inventory.py | confirmed | Product IDs are hardcoded in both files. |
-| 4 | Missing validation tests | testing | tests/test_inventory.py | confirmed | T5 only checks quantity 0. |
-| 5 | Invalid inventory container | failure handling | code/logic.py | confirmed | Passing None caused TypeError at line 8. |
-| 6 | Unhandled input interruption | failure handling | code/main.py | confirmed | Control+D caused EOFError at line 13. |
-| 7 | Missing CLI tests | testing | tests/test_inventory.py | confirmed | T1-T8 call check_stock directly. |
-
+| 2 | Mutable inventory | security | code/inventory.py | plausible | code/inventory.py contains a mutable dictionary, but no unintended modification was observed. |
+| 3 | Duplicated product IDs | maintainability | code/main.py and code/inventory.py | confirmed | Product IDs are hardcoded in both code/main.py and code/inventory.py. |
+| 4 | Missing validation tests | testing | tests/test_inventory.py | confirmed | T5 only checks quantity 0. Other invalid inputs are not covered. |
+| 5 | Invalid inventory container | failure handling | code/logic.py | confirmed | code/logic.py:8 raised TypeError when None was passed as inventory. |
+| 6 | Unhandled input interruption | failure handling | code/main.py | confirmed | code/main.py:13 raised EOFError after pressing Control+D. |
+| 7 | Missing CLI tests | testing | tests/test_inventory.py | confirmed | T1 through T8 call check_stock directly without executing code/main.py. |
 ### 6.3 The first fix
 
 **Finding:** #5
@@ -601,16 +600,33 @@ when the inventory container is missing or invalid.
 
 The diff (`git diff`), or `not feasible` and why:
 
-```diff
+```diff --git a/sis-06/code/logic.py b/sis-06/code/logic.py
+index 61a7ae6..8df6237 100644
+--- a/sis-06/code/logic.py
++++ b/sis-06/code/logic.py
+@@ -1,3 +1,5 @@
 +from collections.abc import Mapping
 +
  from validation import validate_input
-
+ 
+ 
+@@ -5,6 +7,9 @@ def check_stock(product_id, quantity, inventory):
+     if not validate_input(product_id, quantity):
+         return "INVALID_INPUT"
+ 
 +    if not isinstance(inventory, Mapping):
 +        return "SYSTEM_ERROR"
 +
      if product_id not in inventory:
          return "PRODUCT_NOT_FOUND"
+ 
+@@ -16,4 +21,4 @@ def check_stock(product_id, quantity, inventory):
+     if stock >= quantity:
+         return "AVAILABLE"
+ 
+-    return "INSUFFICIENT_STOCK"
++    return "INSUFFICIENT_STOCK"
+\ No newline at end of file
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
@@ -866,25 +882,37 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT, 2026-12-11 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Requested step-by-step guidance for SIS 06 in PyCharm, including code-based and low-code implementation. |
+| Output I used | Requirements, acceptance criteria, test cases, Python source code and Google Sheets formulas. |
+| Problems I found in it | The initial Google Sheets formula did not work in my environment. |
+| Changes I made | Replaced the original formula with a corrected version suggested during troubleshooting. |
+| Verification sources | Eight common test cases, terminal outputs, Google Sheets results and screenshots in evidence/. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT, 2026-12-11 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Requested a read-only code review covering correctness, security, maintainability, testing and failure handling. |
+| Output I used | Seven review findings and recommendations for fixing F5 and F6. |
+| Problems I found in it | Two findings remained plausible because their potential impact was not fully verified. |
+| Changes I made | Added Mapping validation in logic.py, exception handling in main.py and two regression tests. |
+| Verification sources | Manual reproduction of TypeError and EOFError, Git diff and 10/10 passing automated tests. |
+
+### Additional AI exchange
+
+| | |
+| --- | --- |
+| Tool and date | ChatGPT, 2026-12-11 |
+| Exact model | GPT-6.2 |
+| Prompt (summary) | Requested assistance with security assessment, comparison and reflection. |
+| Output I used | Security testing instructions, security test script, report drafts, comparison matrix and reflection draft. |
+| Problems I found in it | Automated security checks have limited coverage and do not guarantee complete security. |
+| Changes I made | Executed security checks locally and recorded actual results in the report. |
+| Verification sources | Bandit output, nine dynamic security checks, dependency inspection and Google Sheets sharing settings. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -892,4 +920,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | All 22 checks passed. |
