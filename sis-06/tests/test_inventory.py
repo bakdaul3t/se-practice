@@ -1,5 +1,6 @@
 import sys
 import unittest
+import subprocess
 from pathlib import Path
 
 sys.path.insert(
@@ -69,6 +70,29 @@ class TestInventory(unittest.TestCase):
             "SYSTEM_ERROR"
         )
 
+    def test_R1_missing_inventory(self):
+        self.assertEqual(
+            check_stock("P001", 3, None),
+            "SYSTEM_ERROR"
+        )
 
+    def test_R2_closed_input(self):
+        main_path = (
+            Path(__file__).resolve().parents[1]
+            / "code"
+            / "main.py"
+        )
+
+        result = subprocess.run(
+            [sys.executable, str(main_path)],
+            input="",
+            capture_output=True,
+            text=True,
+            timeout=5
+        )
+
+        self.assertEqual(result.returncode, 0)
+        self.assertIn("Result: SYSTEM_ERROR", result.stdout)
+        self.assertNotIn("Traceback", result.stderr)
 if __name__ == "__main__":
     unittest.main(verbosity=2)

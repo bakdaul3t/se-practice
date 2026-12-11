@@ -10,8 +10,12 @@ def main():
     print("P004 - Pencil")
     print()
 
-    product_id = input("Enter product ID: ")
-    raw_quantity = input("Enter quantity: ")
+    try:
+        product_id = input("Enter product ID: ")
+        raw_quantity = input("Enter quantity: ")
+    except (EOFError, KeyboardInterrupt):
+        print("\nResult: SYSTEM_ERROR")
+        return
 
     try:
         quantity = int(raw_quantity)

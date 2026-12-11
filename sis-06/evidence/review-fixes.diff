@@ -1,0 +1,95 @@
+diff --git a/sis-06/code/logic.py b/sis-06/code/logic.py
+index 61a7ae6..8df6237 100644
+--- a/sis-06/code/logic.py
++++ b/sis-06/code/logic.py
+@@ -1,3 +1,5 @@
++from collections.abc import Mapping
++
+ from validation import validate_input
+ 
+ 
+@@ -5,6 +7,9 @@ def check_stock(product_id, quantity, inventory):
+     if not validate_input(product_id, quantity):
+         return "INVALID_INPUT"
+ 
++    if not isinstance(inventory, Mapping):
++        return "SYSTEM_ERROR"
++
+     if product_id not in inventory:
+         return "PRODUCT_NOT_FOUND"
+ 
+@@ -16,4 +21,4 @@ def check_stock(product_id, quantity, inventory):
+     if stock >= quantity:
+         return "AVAILABLE"
+ 
+-    return "INSUFFICIENT_STOCK"
++    return "INSUFFICIENT_STOCK"
+\ No newline at end of file
+diff --git a/sis-06/code/main.py b/sis-06/code/main.py
+index 714859a..2bcca00 100644
+--- a/sis-06/code/main.py
++++ b/sis-06/code/main.py
+@@ -10,8 +10,12 @@ def main():
+     print("P004 - Pencil")
+     print()
+ 
+-    product_id = input("Enter product ID: ")
+-    raw_quantity = input("Enter quantity: ")
++    try:
++        product_id = input("Enter product ID: ")
++        raw_quantity = input("Enter quantity: ")
++    except (EOFError, KeyboardInterrupt):
++        print("\nResult: SYSTEM_ERROR")
++        return
+ 
+     try:
+         quantity = int(raw_quantity)
+@@ -25,4 +29,4 @@ def main():
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    main()
+\ No newline at end of file
+diff --git a/sis-06/tests/test_inventory.py b/sis-06/tests/test_inventory.py
+index 50503b9..0d37ab6 100644
+--- a/sis-06/tests/test_inventory.py
++++ b/sis-06/tests/test_inventory.py
+@@ -1,5 +1,6 @@
+ import sys
+ import unittest
++import subprocess
+ from pathlib import Path
+ 
+ sys.path.insert(
+@@ -69,6 +70,29 @@ class TestInventory(unittest.TestCase):
+             "SYSTEM_ERROR"
+         )
+ 
++    def test_R1_missing_inventory(self):
++        self.assertEqual(
++            check_stock("P001", 3, None),
++            "SYSTEM_ERROR"
++        )
++
++    def test_R2_closed_input(self):
++        main_path = (
++            Path(__file__).resolve().parents[1]
++            / "code"
++            / "main.py"
++        )
++
++        result = subprocess.run(
++            [sys.executable, str(main_path)],
++            input="",
++            capture_output=True,
++            text=True,
++            timeout=5
++        )
+ 
++        self.assertEqual(result.returncode, 0)
++        self.assertIn("Result: SYSTEM_ERROR", result.stdout)
++        self.assertNotIn("Traceback", result.stderr)
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
+\ No newline at end of file

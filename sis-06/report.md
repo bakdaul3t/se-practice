@@ -184,18 +184,393 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 How you made sure the assistant made no automatic changes, and what it was given:
 
-<!-- Write below this line -->
+<!-- Write below this line -->I provided ChatGPT with the complete Python source code
+and the automated test suite. I explicitly instructed
+the assistant to perform a read-only review without
+modifying files or executing commands. The assistant
+reviewed five areas and identified seven findings.
+I independently investigate the findings before
+applying any recommended fixes.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+marius@MacBook-Air-Bakdaulet-5 se-practice % for f in sis-06/code/\*.py sis-06/tests/test_inventory.py; do\
+&#x20; echo "===== $f ====="\
+&#x20; cat "$f"\
+&#x20; echo\
+done\
+\===== sis-06/code/inventory.py =====\
+INVENTORY = {\
+&#x20;   "P001": 10,\
+&#x20;   "P002": 25,\
+&#x20;   "P003": 5,\
+&#x20;   "P004": 0,\
+}\
+\
+\===== sis-06/code/logic.py =====\
+from validation import validate_input\
+\
+\
+def check_stock(product_id, quantity, inventory):\
+&#x20;   if not validate_input(product_id, quantity):\
+&#x20;       return "INVALID_INPUT"\
+\
+&#x20;   if product_id not in inventory:\
+&#x20;       return "PRODUCT_NOT_FOUND"\
+\
+&#x20;   stock = inventory[product_id]\
+\
+&#x20;   if type(stock) is not int or stock < 0:\
+&#x20;       return "SYSTEM_ERROR"\
+\
+&#x20;   if stock >= quantity:\
+&#x20;       return "AVAILABLE"\
+\
+&#x20;   return "INSUFFICIENT_STOCK"\
+\
+\===== sis-06/code/main.py =====\
+from inventory import INVENTORY\
+from logic import check_stock\
+\
+\
+def main():\
+&#x20;   print("=== Inventory Stock Checker ===")\
+&#x20;   print("P001 - Notebook")\
+&#x20;   print("P002 - Pen")\
+&#x20;   print("P003 - Backpack")\
+&#x20;   print("P004 - Pencil")\
+&#x20;   print()\
+\
+&#x20;   product_id = input("Enter product ID: ")\
+&#x20;   raw_quantity = input("Enter quantity: ")\
+\
+&#x20;   try:\
+&#x20;       quantity = int(raw_quantity)\
+&#x20;   except ValueError:\
+&#x20;       print("Result: INVALID_INPUT")\
+&#x20;       return\
+\
+&#x20;   result = check_stock(product_id, quantity, INVENTORY)\
+\
+&#x20;   print(f"Result: {result}")\
+\
+\
+if \_\_name\_\_ == "\_\_main\_\_":\
+&#x20;   main()\
+\
+\===== sis-06/code/validation.py =====\
+import re\
+\
+\
+def validate_input(product_id, quantity):\
+&#x20;   if not isinstance(product_id, str):\
+&#x20;       return False\
+\
+&#x20;   if not re.fullmatch(r"P[0-9]{3}", product_id):\
+&#x20;       return False\
+\
+&#x20;   if type(quantity) is not int:\
+&#x20;       return False\
+\
+&#x20;   if not 1 <= quantity <= 100:\
+&#x20;       return False\
+\
+&#x20;   return True\
+\
+\===== sis-06/tests/test_inventory.py =====\
+import sys\
+import unittest\
+from pathlib import Path\
+\
+sys.path.insert(\
+&#x20;   0, str(Path(\_\_file\_\_).resolve().parents[1] / "code")\
+)\
+\
+from inventory import INVENTORY\
+from logic import check_stock\
+\
+\
+class TestInventory(unittest.TestCase):\
+\
+&#x20;   def setUp(self):\
+&#x20;       self.inventory = INVENTORY.copy()\
+\
+&#x20;   def test_T1_normal_available(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P001", 3, self.inventory),\
+&#x20;           "AVAILABLE"\
+&#x20;       )\
+\
+&#x20;   def test_T2_normal_insufficient(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P001", 11, self.inventory),\
+&#x20;           "INSUFFICIENT_STOCK"\
+&#x20;       )\
+\
+&#x20;   def test_T3_boundary_exact_stock(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P001", 10, self.inventory),\
+&#x20;           "AVAILABLE"\
+&#x20;       )\
+\
+&#x20;   def test_T4_boundary_zero_stock(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P004", 1, self.inventory),\
+&#x20;           "INSUFFICIENT_STOCK"\
+&#x20;       )\
+\
+&#x20;   def test_T5_invalid_quantity(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P001", 0, self.inventory),\
+&#x20;           "INVALID_INPUT"\
+&#x20;       )\
+\
+&#x20;   def test_T6_repeated_request(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P002", 5, self.inventory),\
+&#x20;           "AVAILABLE"\
+&#x20;       )\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P002", 5, self.inventory),\
+&#x20;           "AVAILABLE"\
+&#x20;       )\
+&#x20;       self.assertEqual(self.inventory["P002"], 25)\
+\
+&#x20;   def test_T7_unknown_product(self):\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P999", 2, self.inventory),\
+&#x20;           "PRODUCT_NOT_FOUND"\
+&#x20;       )\
+\
+&#x20;   def test_T8_corrupted_stock(self):\
+&#x20;       self.inventory["P001"] = -1\
+&#x20;       self.assertEqual(\
+&#x20;           check_stock("P001", 3, self.inventory),\
+&#x20;           "SYSTEM_ERROR"\
+&#x20;       )\
+\
+\
+if \_\_name\_\_ == "\_\_main\_\_":\
+&#x20;   unittest.main(verbosity=2)\
+marius@MacBook-Air-Bakdaulet-5 se-practice % \
+
+
+Perform a read-only agentic code review of my Inventory Stock Checker application for SIS 06.
+
+
+
+Review the following five areas:
+
+1. Correctness
+2. Security
+3. Maintainability
+4. Testing
+5. Failure handling
+
+Identify at least five specific findings. For each finding, provide its area, severity, affected file, evidence, potential impact, recommended fix and verification method.
+
+
+
+Check compliance with the existing feature contract and acceptance criteria. Do not modify any files or execute commands. Do not invent test results or vulnerabilities. Distinguish confirmed code defects from potential risks.
+
+
+
+Recommend two findings that I can verify and fix manually.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+Read-Only Agentic Code Review — Inventory Stock Checker
+Review date: 2026-12-11
+AI assistant: ChatGPT (GPT-6.2)
+Review mode: Read-only
+Scope: inventory.py, validation.py, logic.py, main.py, test_inventory.py
+1. Review summary
+The application has a clear separation of input validation, business logic, inventory data and user-facing output. It uses fictional data, has no external dependencies and does not modify inventory during normal operations.
+
+The previously reported test execution shows that all eight existing Python tests passed. However, the test suite does not cover every possible input or failure condition.
+
+This review identifies seven findings across the five required review areas. No files were modified and no commands were executed during this review.
+2. Findings overview
+ID	Area	Severity	Classification
+F1	Correctness	Medium	Confirmed by inspection
+F2	Security	Low	Plausible risk
+F3	Maintainability	Low	Confirmed by inspection
+F4	Testing	Medium	Confirmed by inspection
+F5	Failure handling	Medium	Confirmed by inspection
+F6	Failure handling	Medium	Confirmed by inspection
+F7	Testing	Low	Confirmed by inspection
+The classifications are based on the supplied source code. Runtime verification by the student is still required before recording findings as independently confirmed.
+3. Detailed findings
+F1 — Inconsistent quantity parsing
+Severity: Medium
+
+Area: Correctness
+
+Affected files: main.py, validation.py
+
+Evidence:
+quantity = int(raw_quantity)
+Python's int() accepts certain textual representations, including +3, 0_3 and quantities surrounded by whitespace. Google Sheets may interpret these representations differently.
+
+Potential impact: The code-based and low-code implementations may return different results for equivalent raw inputs. This creates a potential inconsistency between the two implementations.
+
+Recommended fix: Explicitly define the accepted textual quantity format and implement consistent validation in both interfaces.
+
+Verification method: Enter 0_3, +3, 3.0 and whitespace-surrounded quantities in both implementations and compare their results.
+
+Classification: Confirmed parsing behaviour by source inspection; cross-platform inconsistency remains plausible until tested.
+F2 — Inventory data can be modified accidentally
+Severity: Low
+
+Area: Security — data integrity
+
+Affected file: inventory.py
+
+Evidence:
+INVENTORY = {    "P001": 10,    "P002": 25,    "P003": 5,    "P004": 0,}
+The inventory is stored in a mutable global dictionary.
+
+Potential impact: Future application components could accidentally modify inventory quantities, affecting subsequent availability checks.
+
+The current implementation does not modify the dictionary during normal execution, so this is not evidence of an existing data integrity incident.
+
+Recommended fix: Consider using a read-only mapping or exposing inventory data through a controlled interface.
+
+Verification method: Inspect all references to INVENTORY and check whether any component modifies the original dictionary.
+
+Classification: Plausible risk.
+F3 — Product information is duplicated
+Severity: Low
+
+Area: Maintainability
+
+Affected files: main.py, inventory.py
+
+Evidence:
+print("P001 - Notebook")print("P002 - Pen")print("P003 - Backpack")print("P004 - Pencil")
+Product IDs are maintained in both inventory.py and main.py.
+
+Potential impact: Adding or removing a product from the inventory may require changes in multiple files. The displayed product list could become inconsistent with the actual inventory.
+
+Recommended fix: Store product names and IDs in a shared data structure and generate the displayed list dynamically.
+
+Verification method: Compare product IDs in both files and inspect whether adding a product to the inventory automatically updates the displayed list.
+
+Classification: Confirmed maintainability issue.
+F4 — Missing input validation test cases
+Severity: Medium
+
+Area: Testing
+
+Affected file: test_inventory.py
+
+Evidence:
+def test_T5_invalid_quantity(self):    self.assertEqual(        check_stock("P001", 0, self.inventory),        "INVALID_INPUT"    )
+The existing invalid-input test checks only quantity 0. It does not explicitly test empty product IDs, lowercase product IDs, non-integer quantities, boolean quantities or quantities greater than 100.
+
+Potential impact: Future changes could introduce validation regressions without causing any of the existing eight tests to fail.
+
+Recommended fix: Add tests for the missing validation cases while preserving the original eight common test cases.
+
+Verification method: Inspect the existing test suite, add additional assertions and rerun all tests.
+
+Classification: Confirmed test coverage gap.
+F5 — Invalid inventory container causes an unhandled exception
+Severity: Medium
+
+Area: Failure handling
+
+Affected file: logic.py
+
+Evidence:
+if product_id not in inventory:    return "PRODUCT_NOT_FOUND"
+The function assumes that inventory is a valid dictionary or compatible mapping. It does not validate the container before accessing it.
+
+Potential impact: If the inventory is unexpectedly None or another unsupported type, the function may raise an exception instead of returning SYSTEM_ERROR.
+
+Recommended fix: Validate the inventory container before performing membership checks or accessing stock values.
+
+Verification method: Execute the following call:
+check_stock("P001", 3, None)
+The predicted current behaviour is a TypeError. The recommended behaviour after correction is SYSTEM_ERROR.
+
+Classification: Confirmed code defect by inspection, pending runtime verification.
+F6 — Unexpected termination during user input
+Severity: Medium
+
+Area: Failure handling
+
+Affected file: main.py
+
+Evidence:
+product_id = input("Enter product ID: ")raw_quantity = input("Enter quantity: ")
+The input operations are outside the exception-handling block. The application handles ValueError during integer conversion but does not handle EOFError or KeyboardInterrupt.
+
+Potential impact: Closing the input stream or cancelling input can terminate the application with a Python traceback instead of clear user-facing feedback.
+
+Recommended fix: Catch EOFError and KeyboardInterrupt during input collection and terminate gracefully with an appropriate message.
+
+Verification method: Run main.py and press Control+D when prompted for the product ID. Repeat using Control+C.
+
+The predicted current behaviour is an unhandled exception. After correction, the application should terminate gracefully without a traceback.
+
+Classification: Confirmed code defect by inspection, pending runtime verification.
+F7 — No end-to-end command-line tests
+Severity: Low
+
+Area: Testing
+
+Affected files: test_inventory.py, main.py
+
+Evidence:
+from logic import check_stock
+All eight automated tests call check_stock() directly. None executes the command-line interface in main.py.
+
+Potential impact: The existing tests could pass even if the application fails to parse user input correctly or display the expected output.
+
+Recommended fix: Add command-line integration tests using Python's standard-library subprocess module.
+
+Verification method: Execute main.py through an automated test, provide predefined input and compare its actual output with the expected result.
+
+Classification: Confirmed test coverage gap.
+4. Acceptance criteria compliance
+Criterion	Assessment	Evidence
+AC1 — Sufficient stock	PASS	Reported T1 result
+AC2 — Insufficient stock	PASS	Reported T2 result
+AC3 — Exact stock quantity	PASS	Reported T3 result
+AC4 — Invalid input	Partially verified	T5 passed; additional invalid inputs are not tested
+AC5 — Unknown product	PASS	Reported T7 result
+AC6 — Invalid stock data	PASS for tested condition	T8 passed with negative stock
+Repeated requests are also covered by T6, which verifies that stock remains unchanged.
+
+The core business logic satisfies the eight reported test cases. Full compliance across all possible invalid inputs and unexpected failure conditions has not yet been established.
+5. Security observations
+The reviewed application does not contain database queries, network requests, shell command execution, authentication mechanisms or external package dependencies.
+
+No direct SQL injection, command injection or credential exposure vulnerability was identified within the supplied source code.
+
+The main security concern is inventory data integrity. Additional concerns relate to availability and robustness when unexpected input or corrupted internal data is encountered.
+
+These observations are based on static source inspection, not a completed SAST, DAST or SCA scan.
+6. Two recommended fixes
+The following findings should be independently verified and corrected first:
+Finding	Recommended change	Reason
+F5	Validate the inventory container in logic.py.	Prevent unexpected exceptions when inventory data is unavailable or corrupted.
+F6	Handle interrupted or closed input in main.py.	Improve failure handling and prevent unhandled tracebacks.
+Both fixes are small, require no additional dependencies and preserve the existing feature contract.
+
+After applying the fixes, the student should capture the Git diff, rerun the original eight tests and add regression tests for the corrected failure conditions.
+7. Final assessment
+Preliminary verdict
+Ready with conditions
+The application is functional for the defined common test cases and has a maintainable basic structure. However, unexpected inventory types, interrupted user input and incomplete validation coverage require attention.
+
+The recommended improvements should be verified and implemented before making a final readiness decision.
+
+Review limitations: Only the supplied Python source code and previously reported test results were reviewed. The Google Sheets implementation, exported spreadsheet, local execution environment and actual screenshot contents were not independently inspected. No files were modified, no commands were executed and no additional test results were generated.
 ```
 
 ### 6.2 The findings, investigated
@@ -206,48 +581,104 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | Inconsistent quantity parsing | correctness | Python int conversion | plausible | Both 0_3 and +3 return 3. Low-code differences are not verified. |
+| 2 | Mutable inventory | security | code/inventory.py | plausible | Mutable dictionary, but no unintended modification observed. |
+| 3 | Duplicated product IDs | maintainability | code/main.py and code/inventory.py | confirmed | Product IDs are hardcoded in both files. |
+| 4 | Missing validation tests | testing | tests/test_inventory.py | confirmed | T5 only checks quantity 0. |
+| 5 | Invalid inventory container | failure handling | code/logic.py | confirmed | Passing None caused TypeError at line 8. |
+| 6 | Unhandled input interruption | failure handling | code/main.py | confirmed | Control+D caused EOFError at line 13. |
+| 7 | Missing CLI tests | testing | tests/test_inventory.py | confirmed | T1-T8 call check_stock directly. |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #5
 
 **What I changed, and why:**
 
+I added a type check using Mapping from collections.abc
+before accessing inventory data. This prevents a TypeError
+when the inventory container is missing or invalid.
+
 The diff (`git diff`), or `not feasible` and why:
 
-```text
-(paste here)
+```diff
++from collections.abc import Mapping
++
+ from validation import validate_input
+
++    if not isinstance(inventory, Mapping):
++        return "SYSTEM_ERROR"
++
+     if product_id not in inventory:
+         return "PRODUCT_NOT_FOUND"
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+Command:
+python3 -c 'from logic import check_stock; print(check_stock("P001", 3, None))'
+
+Before:
+TypeError: argument of type 'NoneType' is not iterable
+
+After:
+SYSTEM_ERROR
+
+test_R1_missing_inventory ... ok
 ```
+
+The original eight tests also passed after the fix.
+Full diff: evidence/review-fixes.diff
+Test results: evidence/code-retest-results.txt
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #6
 
 **What I changed, and why:**
 
+I added exception handling around the user input operations
+to handle EOFError and KeyboardInterrupt. This allows
+the application to terminate gracefully instead of displaying
+an unhandled Python traceback.
+
 The diff (`git diff`), or `not feasible` and why:
 
-```text
-(paste here)
+```diff
+-    product_id = input("Enter product ID: ")
+-    raw_quantity = input("Enter quantity: ")
++    try:
++        product_id = input("Enter product ID: ")
++        raw_quantity = input("Enter quantity: ")
++    except (EOFError, KeyboardInterrupt):
++        print("\nResult: SYSTEM_ERROR")
++        return
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+Before:
+Enter product ID:
+EOFError
+
+After:
+Enter product ID: ^D
+Result: SYSTEM_ERROR
+
+test_R2_closed_input ... ok
+
+Ran 10 tests in 0.020s
+
+OK
 ```
 
+All eight original tests and two additional regression
+tests passed.
+
+Full diff: evidence/review-fixes.diff
+Test results: evidence/code-retest-results.txt
 ---
 
 ## 7. Task 6 — security assessment
