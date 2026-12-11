@@ -79,21 +79,26 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
-
+| Input validation | validation.py | Validates product ID format, quantity type and allowed range. |
+| Core logic | logic.py | Checks product existence, stock validity and availability. |
+| User-facing output | main.py | Receives user input and displays the result. |
+| Inventory data | inventory.py | Stores fictional product IDs and stock quantities. |
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+cd sis-06/code
+python3 main.py
 ```
 
 ### 3.3 Demonstration
 
-<!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+<!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->- `evidence/code-available.png` — demonstrates a successful
+  request for 3 units of product P001, returning AVAILABLE.
+
+- `evidence/code-insufficient.png` — demonstrates a request
+  for 11 units of product P001, returning INSUFFICIENT_STOCK.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -102,9 +107,10 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Asked ChatGPT for step-by-step guidance to complete SIS 06 in PyCharm. | To understand the assignment and development process. |
+| 2 | prompt | Continued the guided implementation after committing the requirements and test cases. | To develop the Python version according to the feature contract. |
+| 3 | decision | Accepted the proposed Python standard library implementation. | To avoid unnecessary dependencies and simplify execution. |
+| 4 | decision | Accepted the separation of validation, logic, inventory data and output. | To improve maintainability and testing. |
 
 ---
 
