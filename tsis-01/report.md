@@ -108,13 +108,13 @@ At least one criterion per story, in Given / When / Then:
 The commit you pushed for each checkpoint, and what changed since the previous one. *Questions asked*
 is optional: a question you asked me, and the answer, if any.
 
-| Checkpoint | Date | Commit | Questions asked | What changed |
-| --- | --- | --- | --- | --- |
+| Checkpoint | Date       | Commit | Questions asked | What changed |
+| --- |------------| --- | --- | --- |
 | CP1 Requirements | 2026-12-12 | 6977ae6 |  | Author approved the baseline, stories, criteria, backlog and privacy choices. Project details await confirmation. |
 | CP2 Design | 2026-12-12 | 52adedc |  | Added the sitemap, desktop and mobile wireframes, UML sources and architecture. The author approved the three design decisions in §4.4. |
 | CP3 Prototype | 2026-12-12 | e834e65 |  | First static prototype generated locally. Translation review, browser testing and hosting checks are pending. |
 | CP4 Quality | 2026-12-12 | ecf10d9 |  | Since e834e65: revised the Hero, added the approved portrait and favicon, tested the localized UI, refactored fallback synchronization and acted on the agentic review. The author confirmed translation review, portrait rights and the independent test. Local evidence is recorded below. |
-| CP5 Launch |  |  |  |  |
+| CP5 Launch | 2026-12-12 | 2d56b50 |  |  Published website on InfinityFree, added launch evidence, deployed-site checks and reflection.|
 
 ---
 
@@ -696,7 +696,7 @@ The decisions and reasons above were supplied by the author. R4’s public-site 
 | | |
 | --- | --- |
 | Public URL (https://…) |https://bakdauletmalik.rf.gd |
-| Final commit |ecf10d9 |
+| Final commit |2d56b50 |
 | Release tag | tsis-01-release|
 | Launch date | 2026-12-12|
 | Hosting limitations |InfinityFree uses a browser security system that restricts automated requests. The curl HTTPS check returned SSL_ERROR_SYSCALL. The website was successfully accessed and manually tested through Google Chrome over HTTPS. |
