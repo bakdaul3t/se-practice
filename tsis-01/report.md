@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) |  gpt-6.2-astra; GPT-6.2       |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) |  HTML5, CSS3, Vanilla JavaScript  |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) |  Kazakh (kk), Russian (ru), English (en)     |
-| Hosting (InfinityFree, the subdomain) |  	InfinityFree — deployment pending   |
+| Hosting (InfinityFree, the subdomain) |  	InfinityFree, bakdauletmalik.rf.gd   |
 
 ---
 
@@ -113,7 +113,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-12 | 6977ae6 |  | Author approved the baseline, stories, criteria, backlog and privacy choices. Project details await confirmation. |
 | CP2 Design | 2026-12-12 | 52adedc |  | Added the sitemap, desktop and mobile wireframes, UML sources and architecture. The author approved the three design decisions in §4.4. |
 | CP3 Prototype | 2026-12-12 | e834e65 |  | First static prototype generated locally. Translation review, browser testing and hosting checks are pending. |
-| CP4 Quality | 2026-12-12 | Pending |  | Since e834e65: revised the Hero, added the approved portrait and favicon, tested the localized UI, refactored fallback synchronization and acted on the agentic review. The author confirmed translation review, portrait rights and the independent test. Local evidence is recorded below. |
+| CP4 Quality | 2026-12-12 | ecf10d9 |  | Since e834e65: revised the Hero, added the approved portrait and favicon, tested the localized UI, refactored fallback synchronization and acted on the agentic review. The author confirmed translation review, portrait rights and the independent test. Local evidence is recorded below. |
 | CP5 Launch |  |  |  |  |
 
 ---
@@ -458,7 +458,7 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-21 | accessibility | Tab to Skip to content, press Enter, then Tab at 320 and 1440 px. | Home heading receives focus before the chooser. | Both widths: heading-home → destination. | PASS | Local Chrome 159 |
 | T-22 | language switching | Scroll into Skills and reselect each active language at both widths. | Scroll position and control focus are preserved. | All six combinations retained scrollY and the selected button's focus. T-03 also passed when changing locale. | PASS | Local Chrome 159 |
 | T-23 | error handling | In isolated copies, exercise six invalid or unsupported template cases and one valid English content change. | Every invalid case reports filename and key and preserves input bytes. Valid output escapes and stabilizes. | Reordered attributes, single-quoted repeated binding, unknown key, unsupported title markup, missing goal binding and nested text all failed before writing. Valid escaped output was identical on repeat. | PASS | Local Node.js |
-
+| T-24 | deployed-site | Open the public HTTPS URL in Chrome and check language switching, navigation, portrait, chooser and mobile layout. | Website loads securely and all tested functions work. | Public website loaded successfully and the tested functions worked. | PASS | Google Chrome, InfinityFree, HTTPS |
 Local runs on 12 December 2026 used the CP4 working tree based on e834e65, macOS 15.2 and loopback HTTP. Deployed-site checks are reserved for CP5 and excluded from the executed count. For AC-02, a locator click initially scrolled the page before activation. Repeating at the visible sticky buttons’ screen coordinates kept the Projects heading at y=124 below the 57 px header across kk, ru and en. T-06 is a headless native-select observation. At the time of this run, interactive testing was still open. See T-17 for the subsequent author observation. T-13 exercised a separate working keyboard path. No screen-reader listening test was performed.
 
 Debugging retests on 12 December 2026, same local environment:
@@ -695,24 +695,24 @@ The decisions and reasons above were supplied by the author. R4’s public-site 
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) |https://bakdauletmalik.rf.gd |
+| Final commit |ecf10d9 |
+| Release tag | tsis-01-release|
+| Launch date | 2026-12-12|
+| Hosting limitations |InfinityFree uses a browser security system that restricts automated requests. The curl HTTPS check returned SSL_ERROR_SYSCALL. The website was successfully accessed and manually tested through Google Chrome over HTTPS. |
+| Known limitations |Projects section contains an empty state. English is the fallback language when JavaScript is unavailable. Hosted performance has not been measured. |
 
 ### 9.2 Checks on the deployed site
 
 **Result:** `PASS` or `FAIL`, on the public URL.
 
 | Check | Result | Note |
-| --- | --- | --- |
-| Every language | | Pending CP5: switch kk → ru → en at Projects. Check section, control focus, document language and metadata. |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | Pending CP5: check successful delivery and JavaScript MIME types for portfolio.js and all three locale modules in a fresh session. |
-| Every form | | Pending CP5: verify localized empty-selection feedback and focus after choosing Skills in all three languages. |
-| Mobile layout | | |
+| --- |--------| --- |
+| Every language | PASS   | Pending CP5: switch kk → ru → en at Projects. Check section, control focus, document language and metadata. |
+| Every navigation path |   PASS     | |
+| Every asset (images, fonts, styles) |   PASS     | Pending CP5: check successful delivery and JavaScript MIME types for portfolio.js and all three locale modules in a fresh session. |
+| Every form |   PASS     | Pending CP5: verify localized empty-selection feedback and focus after choosing Skills in all three languages. |
+| Mobile layout |   PASS     | |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -720,7 +720,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L1 | Codex was used through an existing ChatGPT Plus plan instead of a free AI plan. This limitation is disclosed honestly. |
 
 ---
 
@@ -733,4 +733,20 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      section; T-04 failed when I changed my major in one of them. Moving the texts into
      lang/kk.json, ru.json and en.json made ..." -->
 
-<!-- Write your reflection below this line -->
+<!-- Write your reflection below this line -->The main goal of this assignment was to create and publish my personal website using a documented vibe-coding workflow. I wanted to introduce myself, present my technical skills and interests, and provide information about my education and future career goals. I chose HTML, CSS and vanilla JavaScript because these technologies are simple, lightweight and suitable for static hosting. I also wanted my website to support Kazakh, Russian and English.
+
+Before creating the website, I defined functional and non-functional requirements, user stories, acceptance criteria and privacy boundaries. I prepared a sitemap, desktop and mobile wireframes, and two UML diagrams. These activities helped establish a clear structure before implementation. I decided to use a dark minimalist design because it matches my personal interest in graphic design.
+
+The first version generated by Codex contained all seven sections and the language-switching functionality. I preserved this version in commit e834e65 before making improvements. After opening the website in my browser, I noticed that the main heading was too large and the design needed a more personal element. I decided to add my portrait and reduce the heading size by approximately 30 percent. The portrait was also optimized from approximately 6.15 MB to 29.6 KB, which reduced the amount of data required to load the page.
+
+Testing was an important part of the development process. The initial local testing produced fourteen successful results and two failures. The accessibility review identified a problem with the accessible name of the Home link. Another problem appeared when automated tests attempted to operate the section chooser using arrow keys. I manually checked the chooser in Chrome and confirmed that the arrow keys worked correctly. The accessibility issue was fixed, and subsequent axe scans reported zero violations. Local Lighthouse testing also demonstrated strong performance.
+
+During refactoring, the English translation synchronization process was improved to reduce maintenance problems. The privacy test was corrected because its original assertion incorrectly treated an ordinary favicon request as a privacy failure. I retained the historical failed results to keep the development evidence transparent.
+
+The agentic review helped identify additional improvements. I accepted suggestions related to keyboard accessibility, language switching and deployment verification. I preferred a simpler validation mechanism for the synchronization tool instead of adding unnecessary dependencies. I rejected dynamic dictionary loading because it would introduce additional complexity into a relatively small static website.
+
+I personally reviewed all three language versions and confirmed that the portrait could be published. My friend also participated in an independent user test, which took ten seconds.
+
+Finally, I uploaded the website to InfinityFree using a free subdomain. One deployment limitation was that the automated curl request returned an SSL connection error. I also used an existing ChatGPT Plus subscription, which did not meet the assignment's free-plan restriction, and this limitation was disclosed.
+
+This assignment helped me understand that software development involves more than generating working code. Requirements, design, testing, privacy, documentation and verification are equally important. AI can accelerate development, but its suggestions still require human judgment and practical testing. In the future, I would like to add real projects to my portfolio, improve its content and measure the performance of the deployed website more thoroughly.
