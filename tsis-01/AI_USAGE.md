@@ -6,9 +6,9 @@ including anything an AI tool produced. Every claim on your website is yours.
 
 | Tool / platform | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| | | first version (Task 4) | |
+| Codex | gpt-6.2-astra, plan unconfirmed | Generated the initial CP3 portfolio and contributor documentation, recorded the implementation exchange | site/index.html, site/styles.css, site/portfolio.js, site/lang/, site/README.md, site/AGENTS.md, report.md, ai-evidence.md, AI_USAGE.md |
 | | | agentic review (Task 7) | |
-| | | translations (Task 5), if any | |
+| Codex | gpt-6.2-astra, plan unconfirmed | Drafted initial English, Kazakh and Russian interface and portfolio copy. Author review pending. | site/lang/en.js, site/lang/kk.js, site/lang/ru.js, site/index.html |
 | ChatGPT | GPT-6.2, plan unconfirmed | Assignment analysis, workflow planning, prompt preparation and CP1 documentation review | No direct repository edits |
 | Codex | gpt-6.2-astra, plan unconfirmed | CP1 planning proposals, incorporation of author-approved choices, and preparation of the planning transcript and disclosure (2026-12-12) | report.md §§2–3, ai-evidence.md Exchange 1, AI_USAGE.md |
 | Codex | gpt-6.2-astra, plan unconfirmed | CP2 sitemap, wireframes, UML, architecture, decision proposals, documentation of author approval, and design verification including local UML rendering | report.md §2.5 and §4, design/wireframe-desktop.svg, design/wireframe-mobile.svg, design/use-case.puml, design/component.puml, AI_USAGE.md |

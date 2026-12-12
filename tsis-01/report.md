@@ -111,8 +111,8 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-12 | 6977ae6 |  | Author approved the baseline, stories, criteria, backlog and privacy choices. Project details await confirmation. |
-| CP2 Design | 2026-12-12 | Pending |  | Added the sitemap, desktop and mobile wireframes, UML sources and architecture. The author approved the three design decisions in §4.4. |
-| CP3 Prototype |  |  |  |  |
+| CP2 Design | 2026-12-12 | 52adedc |  | Added the sitemap, desktop and mobile wireframes, UML sources and architecture. The author approved the three design decisions in §4.4. |
+| CP3 Prototype | 2026-12-12 | Pending |  | First static prototype generated locally. Translation review, browser testing and hosting checks are pending. |
 | CP4 Quality |  |  |  |  |
 | CP5 Launch |  |  |  |  |
 
@@ -238,12 +238,131 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** Pending author commit
 
 The exact initial prompt:
 
 ```text
-(paste here)
+We are now working on CP3 — Vibe-Coded Implementation of TSIS #01.
+
+
+
+Repository: se-practice\
+Branch: tsis-01\
+CP1 commit: 6977ae6\
+CP2 commit: 52adedc\
+Pull Request: [https://github.com/bakdaul3t/se-practice/pull/11](https://github.com/bakdaul3t/se-practice/pull/11)
+
+
+
+Read the original README.md, approved requirements in report.md sections 2–3, architecture and design decisions in section 4, and all files in design/.
+
+
+
+Generate the first usable version of my personal portfolio website inside site/.
+
+## Approved personal information
+
+- Name: Bakdaulet Malik
+- University: KBTU
+- Major: Information Systems
+- Career goal: Cybersecurity Specialist
+- Skills: Python, C++, Java, JavaScript, Figma, Microsoft Office
+- Interests: Movies, Music, Books, Graphic Design
+- Contact: [https://github.com/bakdaul3t](https://github.com/bakdaul3t)
+
+Project details are not confirmed. Use a truthful localized empty state in Projects. Do not invent achievements, experience, qualifications or projects.
+
+## Design
+
+- Original dark minimalist design.
+- Black and white color palette with subtle neutral accents.
+- Large editorial typography.
+- Asymmetric bento-style cards for skills and interests.
+- Single-column mobile fallback.
+- Follow the approved desktop and mobile wireframes.
+- Use system fonts.
+
+## Functional requirements
+
+Implement all approved FR-01–FR-10.
+
+
+
+Include seven sections: Home, About Me, Skills, Projects, Interests, Contact and Privacy.
+
+
+
+Support Kazakh, Russian and English using one shared layout and three separate local translation dictionaries.
+
+
+
+Translate navigation, content, buttons, validation messages and metadata.
+
+
+
+Keep the language switch accessible throughout the page. Preserve the current section and keyboard focus when switching languages.
+
+
+
+Implement desktop navigation and a mobile section chooser with localized empty-selection validation.
+
+## Technical constraints
+
+- Semantic HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- UTF-8 encoding.
+- Correct document language attributes.
+- Responsive desktop and mobile layouts.
+- Accessible keyboard navigation and visible focus indicators.
+- No backend, database, authentication, analytics, cookies, browser storage, external APIs or paid dependencies.
+- No collection of visitor data.
+- Compatible with free InfinityFree static hosting over HTTPS.
+- Never publish prohibited personal information or credentials.
+
+Create site/README.md and site/AGENTS.md according to the assignment.
+
+## Engineering evidence
+
+Save this exact initial implementation prompt in report.md section 5.1.
+
+
+
+Record the actual implementation exchange in ai-evidence.md, including the exact prompt and complete response.
+
+
+
+Update AI_USAGE.md truthfully.
+
+
+
+Record CP2 commit 52adedc in section 2.5.
+
+
+
+Leave the first prototype commit hash pending until I commit.
+
+
+
+Generate the first usable output once, then stop. Do not perform a subsequent debugging, refactoring or polishing pass before I commit the initial output unchanged.
+
+
+
+Do not fabricate tests, evidence, scores or deployment results.
+
+
+
+Do not modify the original assignment README.md, tests/ or submission.yml.
+
+
+
+Do not commit or push.
+
+
+
+Show the generated file structure, implementation summary and known limitations.
+
 ```
 
 ### 5.2 Clean-up of the generated code

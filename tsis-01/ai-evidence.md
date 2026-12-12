@@ -232,26 +232,164 @@ If you retain this conversation as planning evidence, the template calls for the
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | implementation |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | Original README, report §§2–4, both wireframes and UML sources, approved public details and first-output constraints. |
 
 ### Prompt
 
 ```text
-(paste here)
+We are now working on CP3 — Vibe-Coded Implementation of TSIS #01.
+
+
+
+Repository: se-practice\
+Branch: tsis-01\
+CP1 commit: 6977ae6\
+CP2 commit: 52adedc\
+Pull Request: [https://github.com/bakdaul3t/se-practice/pull/11](https://github.com/bakdaul3t/se-practice/pull/11)
+
+
+
+Read the original README.md, approved requirements in report.md sections 2–3, architecture and design decisions in section 4, and all files in design/.
+
+
+
+Generate the first usable version of my personal portfolio website inside site/.
+
+## Approved personal information
+
+- Name: Bakdaulet Malik
+- University: KBTU
+- Major: Information Systems
+- Career goal: Cybersecurity Specialist
+- Skills: Python, C++, Java, JavaScript, Figma, Microsoft Office
+- Interests: Movies, Music, Books, Graphic Design
+- Contact: [https://github.com/bakdaul3t](https://github.com/bakdaul3t)
+
+Project details are not confirmed. Use a truthful localized empty state in Projects. Do not invent achievements, experience, qualifications or projects.
+
+## Design
+
+- Original dark minimalist design.
+- Black and white color palette with subtle neutral accents.
+- Large editorial typography.
+- Asymmetric bento-style cards for skills and interests.
+- Single-column mobile fallback.
+- Follow the approved desktop and mobile wireframes.
+- Use system fonts.
+
+## Functional requirements
+
+Implement all approved FR-01–FR-10.
+
+
+
+Include seven sections: Home, About Me, Skills, Projects, Interests, Contact and Privacy.
+
+
+
+Support Kazakh, Russian and English using one shared layout and three separate local translation dictionaries.
+
+
+
+Translate navigation, content, buttons, validation messages and metadata.
+
+
+
+Keep the language switch accessible throughout the page. Preserve the current section and keyboard focus when switching languages.
+
+
+
+Implement desktop navigation and a mobile section chooser with localized empty-selection validation.
+
+## Technical constraints
+
+- Semantic HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- UTF-8 encoding.
+- Correct document language attributes.
+- Responsive desktop and mobile layouts.
+- Accessible keyboard navigation and visible focus indicators.
+- No backend, database, authentication, analytics, cookies, browser storage, external APIs or paid dependencies.
+- No collection of visitor data.
+- Compatible with free InfinityFree static hosting over HTTPS.
+- Never publish prohibited personal information or credentials.
+
+Create site/README.md and site/AGENTS.md according to the assignment.
+
+## Engineering evidence
+
+Save this exact initial implementation prompt in report.md section 5.1.
+
+
+
+Record the actual implementation exchange in ai-evidence.md, including the exact prompt and complete response.
+
+
+
+Update AI_USAGE.md truthfully.
+
+
+
+Record CP2 commit 52adedc in section 2.5.
+
+
+
+Leave the first prototype commit hash pending until I commit.
+
+
+
+Generate the first usable output once, then stop. Do not perform a subsequent debugging, refactoring or polishing pass before I commit the initial output unchanged.
+
+
+
+Do not fabricate tests, evidence, scores or deployment results.
+
+
+
+Do not modify the original assignment README.md, tests/ or submission.yml.
+
+
+
+Do not commit or push.
+
+
+
+Show the generated file structure, implementation summary and known limitations.
+
 ```
 
 ### Response
 
+````text
+Generated the first CP3 prototype in [site/](/Users/marius/PycharmProjects/se-practice/tsis-01/site) and stopped after the initial output.
+
 ```text
-(paste here)
+site/
+├── index.html
+├── styles.css
+├── portfolio.js
+├── lang/
+│   ├── kk.js
+│   ├── ru.js
+│   └── en.js
+├── README.md
+└── AGENTS.md
 ```
+
+The portfolio includes all seven sections, a sticky three-language switch, desktop section links and a native section chooser with localized validation. Skills and Interests use asymmetric cards that collapse to one column on mobile. Projects displays a localized empty state, and Contact links to the approved GitHub profile.
+
+I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md), the prompt and complete response in [ai-evidence.md](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md), and the implementation and translation assistance in [AI_USAGE.md](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md). The CP2 record contains `52adedc`. The prototype commit hash is pending.
+
+**Known limitations:** Language switching and the chooser require JavaScript modules served over HTTP or HTTPS. English appears in both the initial HTML and the English dictionary, so edits to English copy need synchronization. Translation review, browser and keyboard testing, performance measurement, and hosted privacy and HTTPS checks are pending. No debugging or polishing pass, deployment, commit or push was performed.
+````
 
 ### My evaluation
 
-<!-- Write below this line -->
+<!-- Write below this line -->For a first attempt, the website turned out pretty well. All the buttons work, but I would still do some more work on the design.
 
 ---
 

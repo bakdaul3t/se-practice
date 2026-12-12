@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakdaulet Malik — Personal portfolio</title>
+  <meta name="description" content="Education, skills and interests of Bakdaulet Malik at KBTU.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="portfolio.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-text="skip">Skip to content</a>
+<header><div class="bar">
+  <a class="mark" href="#home" data-label="home" aria-label="Home">BM</a>
+  <div class="languages" role="group" data-label="language" aria-label="Language">
+    <button type="button" lang="kk" data-lang="kk" aria-pressed="false">Қазақша</button>
+    <button type="button" lang="ru" data-lang="ru" aria-pressed="false">Русский</button>
+    <button type="button" lang="en" data-lang="en" aria-pressed="true">English</button>
+  </div>
+</div></header>
+<main id="main" tabindex="-1">
+<nav data-label="navigation" aria-label="Section navigation"><a href="#home" data-text="home">Home</a> <a href="#about" data-text="about">About Me</a> <a href="#skills" data-text="skills">Skills</a> <a href="#projects" data-text="projects">Projects</a> <a href="#interests" data-text="interests">Interests</a> <a href="#contact" data-text="contact">Contact</a> <a href="#privacy" data-text="privacy">Privacy</a></nav>
+<section id="home" aria-labelledby="heading-home">
+  <p class="kicker" data-text="home">Home</p>
+  <h1 id="heading-home" tabindex="-1">Bakdaulet <em>Malik</em></h1>
+  <p data-text="intro">A look at what I study, the tools I use and the things I enjoy.</p>
+  <form id="chooser">
+    <label for="destination" data-text="chooser">Go to section</label>
+    <div class="controls"><select id="destination" aria-describedby="feedback"><option value="" data-text="choose">Choose a section</option><option value="home" data-text="home">Home</option><option value="about" data-text="about">About Me</option><option value="skills" data-text="skills">Skills</option><option value="projects" data-text="projects">Projects</option><option value="interests" data-text="interests">Interests</option><option value="contact" data-text="contact">Contact</option><option value="privacy" data-text="privacy">Privacy</option></select>
+    <button class="go" type="submit" data-text="go">Go</button></div>
+    <p id="feedback" role="status"></p>
+  </form>
+</section>
+<section id="about" aria-labelledby="heading-about">
+  <h2 tabindex="-1" id="heading-about" data-text="about">About Me</h2>
+  <div class="body"><p data-text="education">I study Information Systems at KBTU.</p><p data-text="goal">My career goal is to become a cybersecurity specialist.</p></div>
+</section>
+<section id="skills" aria-labelledby="heading-skills">
+  <h2 tabindex="-1" id="heading-skills" data-text="skills">Skills</h2>
+  <div class="body"><ul class="cards">
+  <li data-text="Python">Python</li>
+  <li data-text="C++">C++</li>
+  <li data-text="Java">Java</li>
+  <li data-text="JavaScript">JavaScript</li>
+  <li data-text="Figma">Figma</li>
+  <li data-text="Microsoft Office">Microsoft Office</li>
+</ul></div>
+</section>
+<section id="projects" aria-labelledby="heading-projects">
+  <h2 tabindex="-1" id="heading-projects" data-text="projects">Projects</h2>
+  <div class="body"><p data-text="empty">No projects published yet.</p></div>
+</section>
+<section id="interests" aria-labelledby="heading-interests">
+  <h2 tabindex="-1" id="heading-interests" data-text="interests">Interests</h2>
+  <div class="body"><ul class="cards">
+  <li data-text="movies">Movies</li>
+  <li data-text="music">Music</li>
+  <li data-text="books">Books</li>
+  <li data-text="design">Graphic Design</li>
+</ul></div>
+</section>
+<section id="contact" aria-labelledby="heading-contact">
+  <h2 tabindex="-1" id="heading-contact" data-text="contact">Contact</h2>
+  <div class="body"><a class="profile" href="https://github.com/bakdaul3t"><span data-text="profile">My GitHub profile</span> <span aria-hidden="true">↗</span></a></div>
+</section>
+<section id="privacy" aria-labelledby="heading-privacy">
+  <h2 tabindex="-1" id="heading-privacy" data-text="privacy">Privacy</h2>
+  <div class="body"><p data-text="policy">This portfolio does not collect visitor data. Its code uses no analytics, cookies or browser storage. Your language choice lasts only while this page is open.</p><p data-text="handoff">The contact link takes you to GitHub, where GitHub’s privacy policy applies. Hosting-provider practices have yet to be verified.</p></div>
+</section>
+</main>
+</body>
+</html>
