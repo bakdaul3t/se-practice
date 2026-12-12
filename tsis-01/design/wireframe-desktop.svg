@@ -1,0 +1,70 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1120 1536" width="1120" height="1536">
+  <title id="title">Desktop portfolio wireframe</title>
+  <desc id="desc">Full-page scrolling layout. The language strip stays visible. The chooser error illustrates empty submission.</desc>
+  <rect x="0" y="0" width="1120" fill="#101010" height="1536" />
+  <rect x="0" y="0" width="1120" height="60" fill="#202020" stroke="none" />
+  <text x="60" y="37" fill="#ededed" font-family="Georgia, serif" font-size="21">BM</text>
+  <text x="810" y="36" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Қазақша</text>
+  <text x="905" y="36" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Русский</text>
+  <text x="990" y="36" fill="#ededed" font-family="Arial, sans-serif" font-size="16">English</text>
+  <rect x="990" y="43" width="49" height="2" fill="#eee" stroke="none" />
+  <text x="60" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Home</text>
+  <text x="203" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">About Me</text>
+  <text x="346" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Skills</text>
+  <text x="489" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Projects</text>
+  <text x="632" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Interests</text>
+  <text x="775" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Contact</text>
+  <text x="918" y="93" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Privacy</text>
+  <text x="60" y="146" fill="#bbb" font-family="Arial, sans-serif" font-size="14">Home</text>
+  <text x="60" y="210" fill="#ededed" font-family="Georgia, serif" font-size="50">Bakdaulet Malik</text>
+  <text x="60" y="247" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Education, skills and interests.</text>
+  <text x="60" y="292" fill="#ededed" font-family="Arial, sans-serif" font-size="15">Go to section</text>
+  <rect x="60" y="304" width="216" height="42" fill="#191919" stroke="#555" />
+  <text x="72" y="331" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Choose a section     ▾</text>
+  <rect x="284" y="304" width="66" height="42" fill="#eee" stroke="#555" />
+  <text x="304" y="331" fill="#111" font-family="Arial, sans-serif" font-size="16">Go</text>
+  <text x="60" y="369" fill="#ccc" font-family="Arial, sans-serif" font-size="14">If empty: choose a section to continue.</text>
+  <rect x="60" y="403" width="1000" height="1" fill="#666" stroke="none" />
+  <rect x="860" y="125" width="170" height="255" fill="#303030" stroke="#777" />
+  <text x="876" y="252" fill="#eee" font-family="Arial, sans-serif" font-size="16">Portrait</text>
+  <text x="60" y="445" fill="#ededed" font-family="Georgia, serif" font-size="28">About Me</text>
+  <text x="60" y="478" fill="#ededed" font-family="Arial, sans-serif" font-size="16">KBTU · Information Systems</text>
+  <text x="60" y="506" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Career goal: Cybersecurity Specialist</text>
+  <rect x="60" y="547" width="1000" height="1" fill="#666" stroke="none" />
+  <text x="60" y="589" fill="#ededed" font-family="Georgia, serif" font-size="28">Skills</text>
+  <rect x="60" y="612" width="554" height="75" fill="#191919" stroke="#555" />
+  <text x="72" y="657" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Python</text>
+  <rect x="624" y="612" width="436" height="75" fill="#191919" stroke="#555" />
+  <text x="636" y="657" fill="#ededed" font-family="Arial, sans-serif" font-size="23">C++</text>
+  <rect x="60" y="697" width="425" height="75" fill="#191919" stroke="#555" />
+  <text x="72" y="742" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Java</text>
+  <rect x="495" y="697" width="565" height="75" fill="#191919" stroke="#555" />
+  <text x="507" y="742" fill="#ededed" font-family="Arial, sans-serif" font-size="23">JavaScript</text>
+  <rect x="60" y="782" width="554" height="75" fill="#191919" stroke="#555" />
+  <text x="72" y="827" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Figma</text>
+  <rect x="624" y="782" width="436" height="75" fill="#191919" stroke="#555" />
+  <text x="636" y="827" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Microsoft Office</text>
+  <rect x="60" y="883" width="1000" height="1" fill="#666" stroke="none" />
+  <text x="60" y="925" fill="#ededed" font-family="Georgia, serif" font-size="28">Projects</text>
+  <text x="60" y="958" fill="#ededed" font-family="Arial, sans-serif" font-size="16">No projects published yet.</text>
+  <rect x="60" y="994" width="1000" height="1" fill="#666" stroke="none" />
+  <text x="60" y="1036" fill="#ededed" font-family="Georgia, serif" font-size="28">Interests</text>
+  <rect x="60" y="1059" width="554" height="75" fill="#191919" stroke="#555" />
+  <text x="72" y="1104" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Movies</text>
+  <rect x="624" y="1059" width="436" height="75" fill="#191919" stroke="#555" />
+  <text x="636" y="1104" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Music</text>
+  <rect x="60" y="1144" width="425" height="75" fill="#191919" stroke="#555" />
+  <text x="72" y="1189" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Books</text>
+  <rect x="495" y="1144" width="565" height="75" fill="#191919" stroke="#555" />
+  <text x="507" y="1189" fill="#ededed" font-family="Arial, sans-serif" font-size="23">Graphic Design</text>
+  <rect x="60" y="1245" width="1000" height="1" fill="#666" stroke="none" />
+  <text x="60" y="1287" fill="#ededed" font-family="Georgia, serif" font-size="28">Contact</text>
+  <text x="60" y="1320" fill="#ededed" font-family="Arial, sans-serif" font-size="16">GitHub · bakdaul3t ↗</text>
+  <rect x="60" y="1326" width="151" height="1" fill="#eee" stroke="none" />
+  <rect x="60" y="1360" width="1000" height="1" fill="#666" stroke="none" />
+  <text x="60" y="1402" fill="#ededed" font-family="Georgia, serif" font-size="28">Privacy</text>
+  <text x="60" y="1434" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Portfolio data collection and storage</text>
+  <text x="60" y="1460" fill="#ededed" font-family="Arial, sans-serif" font-size="16">What happens when you open GitHub</text>
+  <text x="60" y="1486" fill="#ededed" font-family="Arial, sans-serif" font-size="16">Hosting details after verification</text>
+</svg>

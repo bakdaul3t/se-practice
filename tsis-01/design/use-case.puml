@@ -1,0 +1,26 @@
+@startuml
+left to right direction
+actor Visitor
+rectangle "Personal portfolio" {
+  usecase "Reach a section by link" as Link
+  usecase "Choose a section locally" as Choose
+  usecase "Correct an empty selection" as Correct
+  usecase "Read introduction and education" as Bio
+  usecase "Explore skills, projects and interests" as Work
+  usecase "Switch language in place" as Language
+  usecase "Read privacy notice" as Privacy
+  usecase "Open public GitHub profile" as Contact
+}
+Visitor -- Link
+Visitor -- Choose
+Correct ..> Choose : <<extend>>\n[no section selected]
+Visitor -- Bio
+Visitor -- Work
+Visitor -- Language
+Visitor -- Privacy
+Visitor -- Contact
+note right of Work
+  Projects shows a localized empty state
+  until the author confirms an entry.
+end note
+@enduml

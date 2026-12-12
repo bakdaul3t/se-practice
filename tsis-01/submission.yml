@@ -1,0 +1,53 @@
+
+schema: 1
+assignment: "tsis-01"
+
+student:
+  name: "Malik Bakdaulet"
+  student_id: "24B031913"
+  group: "16:00-19:00"
+  github: "bakdaul3t"
+
+assistant:
+  tool: "Codex and ChatGPT"
+  model: "gpt-6.2-astra; GPT-6.2"
+
+site:
+  url: "https://bakdauletmalik.rf.gd"
+  final_commit: "2d56b50"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-12"
+  languages: [kk, ru, en]
+  authentication: "none"
+
+counts:
+  functional_requirements: 10
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 24
+  tests_passed: 22
+  exchanges: 8
+
+checker:
+  pass: 25
+  fail: 1
+  error: 0
+  commit: "2d56b50"
+  known_fails: [L1]
+
+review_findings:
+  - "NFR-03: site/index.html skip link was improved to bypass section navigation - accepted."
+  - "FR-07: site/portfolio.js preserves reading position when the active language is selected - accepted."
+  - "NFR-07: tools/sync-english.mjs now validates translation bindings before writing HTML - corrected."
+  - "FR-07: hosted language module delivery checks were added - accepted."
+  - "NFR-07: dynamic dictionary loading was rejected because of unnecessary asynchronous complexity."
+
+honesty:
+  free_plans_only: "no"
+  content_truthful: "yes"
+  no_private_data_published: "yes"
+  permissions_obtained: "yes"
+  translations_reviewed: "yes"
+  runs_unedited: "no"
+  ai_usage_disclosed: "yes"
