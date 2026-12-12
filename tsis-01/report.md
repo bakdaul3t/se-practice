@@ -110,8 +110,8 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-12 | Pending (uncommitted) |  | Author approved the baseline, stories, criteria, backlog and privacy choices. Project details await confirmation. |
-| CP2 Design |  |  |  |  |
+| CP1 Requirements | 2026-12-12 | 6977ae6 |  | Author approved the baseline, stories, criteria, backlog and privacy choices. Project details await confirmation. |
+| CP2 Design | 2026-12-12 | Pending |  | Added the sitemap, desktop and mobile wireframes, UML sources and architecture. The author approved the three design decisions in §4.4. |
 | CP3 Prototype |  |  |  |  |
 | CP4 Quality |  |  |  |  |
 | CP5 Launch |  |  |  |  |
@@ -178,29 +178,40 @@ Contact will link to [Bakdaulet Malik on GitHub](https://github.com/bakdaul3t). 
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Portfolio /  (one document, shared language switch)
+├── #home       Home — introduction and local section chooser
+├── #about      About Me — education and career goal
+├── #skills     Skills — approved technical skills
+├── #projects   Projects — localized empty state until work is confirmed
+├── #interests  Interests — hobbies and interests
+├── #contact    Contact — outbound link to github.com/bakdaul3t
+└── #privacy    Privacy — portfolio, contact handoff and hosting
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | [wireframe-desktop.svg](design/wireframe-desktop.svg) |
+| Mobile | [wireframe-mobile.svg](design/wireframe-mobile.svg) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | Use case | [use-case.puml](design/use-case.puml) |
+| Structure | Component | [component.puml](design/component.puml) |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One UTF-8 semantic HTML document with a header, labelled navigation, a skip link and a main landmark. Home has the single primary heading. The other six sections use second-level headings. Skills and Interests use lists in a CSS grid. Projects starts with localized empty-state text. Add a contribution, result and optional evidence link only after author confirmation (FR-02–06). |
+| Navigation | A compact sticky header keeps the language control and a Home link available. Wide layouts show seven fragment links. On mobile, Home contains a labelled native section chooser with all seven options. The BM Home link has a localized accessible name and returns visitors to the chooser. Direct fragments and browser Back/Forward use the same stable IDs. Go updates the fragment and focuses its heading below the sticky header. An empty choice announces localized inline feedback and retains focus on the chooser (FR-01, FR-10). |
+| Language switching | Vanilla JavaScript reads one of three local dictionaries with identical keys. Start in English. Before switching, capture the section currently being read, including after manual scrolling. Update text in place, the selected language indicator, document language, title, description, chooser options and any visible validation message. Restore the section below the header after reflow while keeping keyboard focus on the language control (FR-07, NFR-07). |
+| Storage | Keep the locale and chooser state in page memory. Same-origin static files load over HTTPS from InfinityFree. Chooser and language actions stay local. Contact opens the approved GitHub URL only on activation. Privacy distinguishes the portfolio’s behavior from verified host behavior and explains the external destination (FR-08–09, NFR-04–05). |
+
+The wireframes show the full reading order and illustrate the chooser’s error state. CSS will let cards and language labels wrap, use one column on phone layouts and collapse wider grids when labels need more room, and keep DOM and visual order aligned. Use visible keyboard focus and size the sticky-header offset to its rendered height. Check all three languages at 320, 375, 768 and 1440 CSS pixels and check normal and large text against the contrast targets in NFR-01 and NFR-03.
+
+The named Projects and Contact destinations and persistent language strip support the timed task in NFR-02. The text-led Home section, system fonts and local assets support the mobile LCP target in NFR-06. Public files and metadata will be checked for prohibited details and secrets before release. HTTPS, mixed content, timing, usability and accessibility still require verification.
 
 ### 4.4 Design decisions
 
@@ -208,8 +219,9 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Use desktop section links and a native mobile chooser for simple navigation and room for longer translations. | A collapsible mobile menu containing seven links. | Native controls support keyboard selection and keep the header compact. From a distant section, a mobile visitor returns to the chooser via Home. |
+| 2 | Use one shared layout and three local translation dictionaries to simplify maintenance. | A separate HTML page for each language. | One layout keeps all versions structurally consistent. Switching language requires updating every translated element and restoring the current section after reflow. |
+| 3 | Use an asymmetric card grid for Skills and Interests, with a single-column mobile fallback. This reflects the author’s interest in minimalist graphic design. | Uniform lists at all widths. | Varied card widths give the desktop layout visual rhythm. A single column gives longer labels room on mobile at the cost of more vertical scrolling. |
 
 ### 4.5 Reused components
 
@@ -218,7 +230,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | Original layout and diagrams. Native controls and installed system fonts. | No third-party assets or font files distributed in the proposed design. |
 
 ---
 

@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+node "InfinityFree" {
+  [Static HTTPS host] as Host
+}
+node "Visitor browser" {
+  [Semantic HTML document] as Page
+  [Responsive stylesheet] as CSS
+  [Navigation and focus controller] as Nav
+  [Locale controller] as Locale
+  [Local kk / ru / en dictionaries] as Copy
+}
+cloud "GitHub" as GitHub
+Host --> Page : serves HTML, CSS, JS and copy
+Page ..> CSS : uses layout and focus styles
+Nav --> Page : fragment, active section and heading focus
+Locale ..> Copy : reads selected dictionary
+Locale --> Page : updates strings, metadata and lang
+Locale ..> Nav : preserves current section
+Page --> GitHub : visitor follows contact link
+@enduml

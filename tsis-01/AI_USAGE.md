@@ -11,6 +11,7 @@ including anything an AI tool produced. Every claim on your website is yours.
 | | | translations (Task 5), if any | |
 | ChatGPT | GPT-6.2, plan unconfirmed | Assignment analysis, workflow planning, prompt preparation and CP1 documentation review | No direct repository edits |
 | Codex | gpt-6.2-astra, plan unconfirmed | CP1 planning proposals, incorporation of author-approved choices, and preparation of the planning transcript and disclosure (2026-12-12) | report.md §§2–3, ai-evidence.md Exchange 1, AI_USAGE.md |
+| Codex | gpt-6.2-astra, plan unconfirmed | CP2 sitemap, wireframes, UML, architecture, decision proposals, documentation of author approval, and design verification including local UML rendering | report.md §2.5 and §4, design/wireframe-desktop.svg, design/wireframe-mobile.svg, design/use-case.puml, design/component.puml, AI_USAGE.md |
 
 The author selected the requirements and privacy decisions. Codex drafted the report wording for final review. Later tasks and personal attestations are pending.
 
