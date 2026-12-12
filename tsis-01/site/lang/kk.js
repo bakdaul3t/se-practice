@@ -1,6 +1,8 @@
 export default {
+  "portrait": "Бақдәулет Мәліктің портреті",
   "title": "Bakdaulet Malik — Жеке портфолио",
   "description": "Bakdaulet Malik: ҚБТУ-дағы оқуым, дағдыларым және қызығушылықтарым.",
+  "homeLink": "BM — Басты бет",
   "home": "Басты бет",
   "about": "Өзім туралы",
   "skills": "Дағдылар",

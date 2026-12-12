@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bakdaulet Malik — Personal portfolio</title>
   <meta name="description" content="Education, skills and interests of Bakdaulet Malik at KBTU.">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="portfolio.js"></script>
 </head>
 <body>
-<a class="skip" href="#main" data-text="skip">Skip to content</a>
+<a class="skip" href="#heading-home" data-text="skip">Skip to content</a>
 <header><div class="bar">
-  <a class="mark" href="#home" data-label="home" aria-label="Home">BM</a>
+  <a class="mark" href="#home" data-label="homeLink" aria-label="BM — Home">BM</a>
   <div class="languages" role="group" data-label="language" aria-label="Language">
     <button type="button" lang="kk" data-lang="kk" aria-pressed="false">Қазақша</button>
     <button type="button" lang="ru" data-lang="ru" aria-pressed="false">Русский</button>
@@ -21,15 +22,18 @@
 <main id="main" tabindex="-1">
 <nav data-label="navigation" aria-label="Section navigation"><a href="#home" data-text="home">Home</a> <a href="#about" data-text="about">About Me</a> <a href="#skills" data-text="skills">Skills</a> <a href="#projects" data-text="projects">Projects</a> <a href="#interests" data-text="interests">Interests</a> <a href="#contact" data-text="contact">Contact</a> <a href="#privacy" data-text="privacy">Privacy</a></nav>
 <section id="home" aria-labelledby="heading-home">
-  <p class="kicker" data-text="home">Home</p>
-  <h1 id="heading-home" tabindex="-1">Bakdaulet <em>Malik</em></h1>
-  <p data-text="intro">A look at what I study, the tools I use and the things I enjoy.</p>
-  <form id="chooser">
-    <label for="destination" data-text="chooser">Go to section</label>
-    <div class="controls"><select id="destination" aria-describedby="feedback"><option value="" data-text="choose">Choose a section</option><option value="home" data-text="home">Home</option><option value="about" data-text="about">About Me</option><option value="skills" data-text="skills">Skills</option><option value="projects" data-text="projects">Projects</option><option value="interests" data-text="interests">Interests</option><option value="contact" data-text="contact">Contact</option><option value="privacy" data-text="privacy">Privacy</option></select>
-    <button class="go" type="submit" data-text="go">Go</button></div>
-    <p id="feedback" role="status"></p>
-  </form>
+  <div class="hero-copy">
+    <p class="kicker" data-text="home">Home</p>
+    <h1 id="heading-home" tabindex="-1">Bakdaulet <em>Malik</em></h1>
+    <p data-text="intro">A look at what I study, the tools I use and the things I enjoy.</p>
+    <form id="chooser">
+      <label for="destination" data-text="chooser">Go to section</label>
+      <div class="controls"><select id="destination" aria-describedby="feedback"><option value="" data-text="choose">Choose a section</option><option value="home" data-text="home">Home</option><option value="about" data-text="about">About Me</option><option value="skills" data-text="skills">Skills</option><option value="projects" data-text="projects">Projects</option><option value="interests" data-text="interests">Interests</option><option value="contact" data-text="contact">Contact</option><option value="privacy" data-text="privacy">Privacy</option></select>
+      <button class="go" type="submit" data-text="go">Go</button></div>
+      <p id="feedback" role="status"></p>
+    </form>
+  </div>
+  <img class="portrait" src="assets/portrait.jpg" width="720" height="1080" fetchpriority="high" data-alt="portrait" alt="Portrait of Bakdaulet Malik">
 </section>
 <section id="about" aria-labelledby="heading-about">
   <h2 tabindex="-1" id="heading-about" data-text="about">About Me</h2>

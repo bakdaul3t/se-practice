@@ -28,13 +28,27 @@ nav { gap: .7rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--li
 nav a { text-decoration: none; }
 .skip { position: fixed; top: -10rem; left: 1rem; z-index: 3; background: white; color: black; padding: .7rem; }
 .skip:focus { top: 1rem; }
-section { border-bottom: 1px solid var(--line); padding-block: clamp(2rem, 5vw, 4rem); }
+section { border-bottom: 1px solid var(--line); padding-block: clamp(1.65rem, 4vw, 3.2rem); }
+#home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
+  gap: clamp(1.25rem, 4vw, 3.5rem);
+  align-items: center;
+}
+.portrait {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+  height: auto;
+  justify-self: end;
+  filter: grayscale(1);
+}
 h1, h2, .cards li { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-h1 { font-size: clamp(3.4rem, 10vw, 8rem); letter-spacing: -.065em; line-height: 1.03; margin: .2em 0; }
-h2 { margin: 0 0 1.25rem; font-size: clamp(2rem, 4.5vw, 4rem); letter-spacing: -.035em; line-height: 1.1; overflow-wrap: anywhere; }
-p { line-height: 1.6; max-width: 65ch; color: var(--muted); margin: .5em 0; }
+h1 { font-size: clamp(2.38rem, 7vw, 5.6rem); letter-spacing: -.065em; line-height: 1.03; margin: .2em 0; }
+h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 3.5rem); letter-spacing: -.035em; line-height: 1.1; overflow-wrap: anywhere; }
+p { font-size: clamp(1rem, 1.3vw, 1.125rem); line-height: 1.6; max-width: 65ch; color: var(--muted); margin: .5em 0; }
 .kicker, label { font-size: .88rem; font-weight: 600; }
-form { margin-top: 2rem; }
+form { margin-top: 1.5rem; }
 .controls { gap: .6rem; margin-top: .5rem; }
 select, .go { min-height: 2.8rem; padding: .5rem .85rem; border: 1px solid var(--line); }
 select { max-width: 100%; background: #232320; }
@@ -46,7 +60,10 @@ select { max-width: 100%; background: #232320; }
 .profile { font-size: 1.35rem; }
 #privacy { min-height: calc(100vh - var(--offset)); }
 @media (max-width: 44rem) {
-  nav { display: none; }
-  .cards { grid-template-columns: 1fr; }
+  #home, .cards { grid-template-columns: 1fr; }
+  .portrait { justify-self: start; max-width: 16rem; }
+  .enhanced nav { display: none; }
   .cards li:nth-child(n) { grid-column: auto; }
 }
+
+html:not(.enhanced) :is(.languages, #chooser) { display: none; }

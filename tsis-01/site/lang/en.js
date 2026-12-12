@@ -1,6 +1,8 @@
 export default {
+  "portrait": "Portrait of Bakdaulet Malik",
   "title": "Bakdaulet Malik — Personal portfolio",
   "description": "Education, skills and interests of Bakdaulet Malik at KBTU.",
+  "homeLink": "BM — Home",
   "home": "Home",
   "about": "About Me",
   "skills": "Skills",

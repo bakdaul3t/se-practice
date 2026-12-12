@@ -8,6 +8,7 @@ const sections = [...document.querySelectorAll('main section')];
 const chooser = document.querySelector('#chooser');
 const destination = document.querySelector('#destination');
 const feedback = document.querySelector('#feedback');
+const languageButtons = document.querySelectorAll('[data-lang]');
 let locale = 'en';
 
 function updateOffset() {
@@ -21,25 +22,33 @@ function readingSection() {
   return sections.filter(section => section.getBoundingClientRect().top <= edge).pop() || sections[0];
 }
 
-for (const button of document.querySelectorAll('[data-lang]')) {
+function renderLanguage() {
+  const copy = dictionaries[locale];
+  document.documentElement.lang = locale;
+  document.title = copy.title;
+  document.querySelector('meta[name="description"]').content = copy.description;
+  for (const element of document.querySelectorAll('[data-text]')) {
+    element.textContent = copy[element.dataset.text];
+  }
+  for (const image of document.querySelectorAll('img[data-alt]')) {
+    image.alt = copy[image.dataset.alt];
+  }
+  for (const element of document.querySelectorAll('[data-label]')) {
+    element.setAttribute('aria-label', copy[element.dataset.label]);
+  }
+  for (const control of languageButtons) {
+    control.setAttribute('aria-pressed', String(control.dataset.lang === locale));
+  }
+  if (destination.hasAttribute('aria-invalid')) feedback.textContent = copy.error;
+}
+
+for (const button of languageButtons) {
   button.addEventListener('click', () => {
+    if (button.dataset.lang === locale) return;
     const section = readingSection();
     const aboveHome = window.scrollY < 2;
     locale = button.dataset.lang;
-    const copy = dictionaries[locale];
-    document.documentElement.lang = locale;
-    document.title = copy.title;
-    document.querySelector('meta[name="description"]').content = copy.description;
-    for (const element of document.querySelectorAll('[data-text]')) {
-      element.textContent = copy[element.dataset.text];
-    }
-    for (const element of document.querySelectorAll('[data-label]')) {
-      element.setAttribute('aria-label', copy[element.dataset.label]);
-    }
-    for (const control of document.querySelectorAll('[data-lang]')) {
-      control.setAttribute('aria-pressed', String(control === button));
-    }
-    if (destination.hasAttribute('aria-invalid')) feedback.textContent = copy.error;
+    renderLanguage();
     updateOffset();
     if (aboveHome) window.scrollTo(0, 0);
     else section.scrollIntoView();
@@ -66,3 +75,6 @@ chooser.addEventListener('submit', event => {
   section.scrollIntoView();
   section.querySelector('h1, h2').focus({ preventScroll: true });
 });
+
+// Enable interactive controls only after their handlers are installed.
+document.documentElement.classList.add('enhanced');

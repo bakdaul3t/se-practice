@@ -361,13 +361,15 @@ Do not commit or push.
 Show the generated file structure, implementation summary and known limitations.
 
 ```
-
+Formatting note: Inner Markdown code fences were changed
+to tildes for checker compatibility. Response content
+is otherwise unchanged.
 ### Response
 
 ````text
 Generated the first CP3 prototype in [site/](/Users/marius/PycharmProjects/se-practice/tsis-01/site) and stopped after the initial output.
 
-```text
+~~~text
 site/
 ├── index.html
 ├── styles.css
@@ -378,7 +380,7 @@ site/
 │   └── en.js
 ├── README.md
 └── AGENTS.md
-```
+~~~
 
 The portfolio includes all seven sections, a sticky three-language switch, desktop section links and a native section chooser with localized validation. Skills and Interests use asymmetric cards that collapse to one column on mobile. Projects displays a localized empty state, and Contact links to the approved GitHub profile.
 
@@ -389,7 +391,9 @@ I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmP
 
 ### My evaluation
 
-<!-- Write below this line -->For a first attempt, the website turned out pretty well. All the buttons work, but I would still do some more work on the design.
+<!-- Write below this line -->
+
+The first prototype matched my initial requirements and included all seven sections and three languages. However, I found the typography too large and decided to add my portrait to make the website more personal.
 
 ---
 
@@ -397,26 +401,81 @@ I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmP
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | implementation |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | Committed CP3 prototype e834e65, supplied portrait, approved layouts and CP4 design request. |
 
 ### Prompt
 
 ```text
-(paste here)
+We are now working on CP4. The original prototype has been committed unchanged as e834e65 and pushed to GitHub.
+
+
+
+I reviewed the website locally. I want to improve its visual design while preserving the existing dark minimalist identity.
+
+
+
+My requested improvements:
+
+- Add my approved portrait from site/assets/portrait.jpg to the Hero section.
+- Display the introduction on the left and the portrait on the right on desktop.
+- Use a grayscale CSS filter for the portrait.
+- Reduce the main name heading size by approximately 30%.
+- Slightly reduce section heading sizes and excessive vertical spacing.
+- Keep body text readable at approximately 16–18 px.
+- Preserve the existing editorial typography and monochrome palette.
+- Use a responsive single-column Hero layout on mobile.
+- Optimize the portrait for web performance and remove unnecessary image metadata.
+- Provide appropriate localized image alternative text.
+
+Preserve all FR-01–FR-10 and NFR-01–NFR-07, including all seven sections, three languages, language switching, section chooser, validation and accessibility.
+
+
+
+Update the content inventory, privacy classification and design documentation to reflect my approved portrait and layout changes. Record the actual changes since CP3. Do not invent the image owner's identity or licence.
+
+
+
+Document this actual AI exchange and disclose AI assistance.
+
+
+
+Do not fabricate test results.\
+Do not modify the original assignment README.md or tests/.\
+Do not commit or push.
+
+
+
+Show the modified files and explain the changes.
+
 ```
 
 ### Response
 
 ```text
-(paste here)
+The Hero now places your introduction and section chooser on the left and your portrait on the right. On mobile, the portrait follows the chooser in a single column. The name heading is 30% smaller, section headings and spacing are tighter, and body copy scales from 16–18 px.
+
+**Before committing, re-stage the portrait.** Git still has the original 6,151,432-byte image staged. The working copy is the optimized 29,592-byte JPEG. Staging the current file ensures the commit uses the smaller, metadata-stripped version.
+
+| Modified files | Changes |
+| --- | --- |
+| [index.html](/Users/marius/PycharmProjects/se-practice/tsis-01/site/index.html), [styles.css](/Users/marius/PycharmProjects/se-practice/tsis-01/site/styles.css), [portrait.jpg](/Users/marius/PycharmProjects/se-practice/tsis-01/site/assets/portrait.jpg) | Added the responsive Hero and CSS grayscale filter. Resized the portrait from 4000 × 6000 to 720 × 1080, preserved its aspect ratio, removed embedded personal metadata and reserved its layout space before loading. |
+| [portfolio.js](/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js) and [English, Kazakh and Russian dictionaries](/Users/marius/PycharmProjects/se-practice/tsis-01/site/lang) | Added portrait alternative text that updates with the selected language. |
+| [Desktop wireframe](/Users/marius/PycharmProjects/se-practice/tsis-01/design/wireframe-desktop.svg), [mobile wireframe](/Users/marius/PycharmProjects/se-practice/tsis-01/design/wireframe-mobile.svg), [site README](/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md) | Updated the layouts and deployment instructions to include the portrait. |
+| [Report](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md), [AI evidence](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md), [AI disclosure](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md) | Recorded the changes since CP3, the implementation exchange and AI assistance. The inventory records your approval for public display and leaves the photographer, rights holder and licence unconfirmed. |
+
+**Verified locally in Chrome** at 320, 375, 768 and 1440 CSS pixels: the portrait loaded with the grayscale filter, the Hero used the intended layout, all seven sections were present, and none of the three languages caused horizontal page overflow. Language switching updated the alt text and focused the selected language button. The chooser displayed localized empty-selection feedback and moved focus to Projects after a valid selection.
+
+These checks cover the local revision. Hosted performance, HTTPS and full CP4 acceptance testing remain pending. No commit or push was made.
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+I have personally reviewed the updated desktop and mobile layouts and approved the new visual design, including the portrait and reduced typography.
 
 ---
 
@@ -424,26 +483,69 @@ I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmP
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | testing |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | Current CP4 source, CP3 commit, assignment README, report, contributor instructions and testing request. |
 
 ### Prompt
 
 ```text
-(paste here)
+We are continuing CP4 of TSIS #01.
+
+
+
+The original prototype was committed unchanged as e834e65. I have personally reviewed the updated desktop and mobile layouts and approved the new visual design, including the portrait and reduced typography.
+
+
+
+Read the original assignment README.md, report.md, site/AGENTS.md and all website source files.
+
+
+
+We are now at the Testing phase.
+
+1. Record the CP3 commit hash e834e65 in sections 2.5 and 5.1.
+2. Execute at least 12 real tests covering all nine required categories:
+   - Navigation
+   - Language switching
+   - Responsive layout
+   - Links
+   - Forms
+   - Accessibility
+   - Browser compatibility
+   - Error handling
+   - Deployed-site checks
+3. Test all three languages.
+4. Verify responsive layouts at 320, 375, 768 and 1440 pixels.
+5. Check keyboard navigation, focus indicators, contrast, translation keys, metadata, UTF-8 encoding and localized validation.
+6. Run Lighthouse, axe and W3C HTML validation where available.
+7. Check for exposed credentials, prohibited personal information, unused code and unnecessary dependencies.
+8. Verify the optimized portrait and absence of sensitive image metadata.
+9. Prepare the traceability matrix linking AC-01–AC-06 to requirements and executed tests.
+10. Record only actual observed results in report.md.
+11. Leave deployed-site and HTTPS checks pending until CP5
+
 ```
 
 ### Response
 
 ```text
-(paste here)
+**CP4 local testing recorded 14 passes and 2 failures across 16 tests.** I tested Kazakh, Russian and English at 320, 375, 768 and 1440 CSS pixels in Chrome, and checked language switching, the portrait and the Projects chooser in Firefox. The report links AC-01–AC-06 to the executed tests and confirms the CP3 hash `e834e65` in §§2.5 and 5.1. [Testing report](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md)
+
+| Open finding | Observation |
+| --- | --- |
+| Home link accessible name | All six axe scans found that the visible “BM” label is missing from the link’s accessible name. Text contrast passed in every scan. |
+| Native chooser arrow keys | In headless Chrome and Firefox on macOS, three ArrowDown presses left the selection empty. Keyboard type-ahead reached Skills in all three languages and moved focus to its heading. Interactive arrow-key confirmation remains pending. |
+
+Nu HTML Checker returned **zero messages**. Three local mobile Lighthouse runs each scored **100 Performance, 100 Accessibility, 96 Best Practices and 100 SEO**, with median LCP **1.202 s**. Lighthouse reported a missing favicon. The optimized portrait is **29,592 bytes**, has zero EXIF entries, and matches the staged copy.
+
+The eight local test categories were exercised. The ninth category, deployed-site testing, remains pending for CP5 alongside HTTPS and hosted performance. The independent user test and personal translation review also remain open. I updated the report and AI records without changing the website, committing or pushing.
 ```
 
 ### My evaluation
 
-<!-- Write below this line -->
+<!-- Write below this line -->The testing results helped me understand the quality of my website. Fourteen tests passed and two failed. I learned that automated testing can identify accessibility problems that are not immediately visible to users.
 
 ---
 
@@ -451,26 +553,76 @@ I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmP
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | debugging |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | CP4 test results, source and dictionaries; scope limited to logo, native-select investigation and favicon. |
 
 ### Prompt
 
 ```text
-(paste here)
+We are continuing CP4 at the Debugging phase.
+
+
+
+The local testing phase recorded 14 PASS and 2 FAIL across 16 tests.
+
+
+
+Address the actual findings from the testing report:
+
+1. Fix the Home logo link accessible name. Ensure that the accessible name includes the visible "BM" label and is correctly localized in all three languages.
+2. Investigate the native section chooser ArrowDown keyboard issue. Determine whether it is a real website defect or a limitation of headless browser automation. Preserve native accessible select behavior. Do not introduce unnecessary custom keyboard handling.
+3. Add an original minimal monochrome SVG favicon containing the BM initials. Match the existing website style without external dependencies.
+
+Preserve all approved functional and non-functional requirements, the portrait, responsive layout and three-language support.
+
+
+
+Run the affected tests again after the changes. Repeat axe scans and relevant keyboard tests. Record the actual before-and-after results and distinguish confirmed defects from testing limitations.
+
+
+
+Update report.md, ai-evidence.md and AI_USAGE.md with the actual debugging exchange and observed results.
+
+
+
+Leave manual user testing, personal translation review and deployed-site checks pending.
+
+
+
+Do not fabricate results.\
+Do not modify the original assignment README.md or tests/.\
+Do not perform the separate refactoring or final agentic review yet.\
+Do not commit or push.
+
+
+
+Show the root causes, changed files, retest results and remaining limitations.
+
 ```
 
 ### Response
 
 ```text
-(paste here)
+Fixed the Home logo’s accessible name and added an original monochrome BM favicon. The native section chooser required no code change.
+
+| Finding | Root cause and retest |
+| --- | --- |
+| **Home logo — fixed** | The old accessible name contained only the destination and omitted the visible “BM”. Chrome now exposes **BM — Басты бет**, **BM — Главная** and **BM — Home**. All six axe scans at 375 and 1440 px reported **zero violations**, down from one per scan. |
+| **ArrowDown — automation limitation reproduced** | The same keystrokes left both the portfolio chooser and a bare native select empty in headless Chrome and Firefox. T-06 remains a recorded failure of that sequence. Keyboard type-ahead passed in all three languages, including localized validation and focus transfer to Skills. Interactive arrow-key behavior still needs manual confirmation. |
+| **Favicon — fixed** | The missing icon previously returned 404. The new SVG returned **200** and decoded in Chrome. Lighthouse Best Practices rose from **96 to 100**; Accessibility remained **100**. |
+
+The broader retest found one change worth retaining in the evidence: **T-11’s zero-request assertion now fails** because Chrome fetched the same-origin favicon during navigation. The observed request was a GET for the icon. The chooser submitted no form data, and cookies and browser storage remained empty.
+
+**Changed files:** [index.html](/Users/marius/PycharmProjects/se-practice/tsis-01/site/index.html), the [three language dictionaries](/Users/marius/PycharmProjects/se-practice/tsis-01/site/lang), the new [favicon.svg](/Users/marius/PycharmProjects/se-practice/tsis-01/site/assets/favicon.svg), [report.md](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md), [ai-evidence.md](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md) and [AI_USAGE.md](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md).
+
+Independent user testing, personal translation review and deployed-site checks remain pending. No refactoring, final agentic review, commit or push was performed.
 ```
 
 ### My evaluation
 
-<!-- Write below this line -->
+<!-- Write below this line -->The AI helped fix the accessible name of the Home link and add a favicon. I personally checked the section chooser using arrow keys and confirmed that it worked correctly in Chrome.
 
 ---
 
@@ -478,23 +630,319 @@ I recorded the exact implementation prompt in [report.md](/Users/marius/PycharmP
 
 | | |
 | --- | --- |
-| Phase (planning / implementation / testing / debugging / refactoring / review) | |
-| Tool and model | |
-| Date | |
-| Context given (files, requirements, constraints) | |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | refactoring |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | CP4 report and portfolio source, author-reported interactive Chrome result, T-11 scope correction and regression request. |
 
 ### Prompt
 
 ```text
-(paste here)
+We are continuing CP4 at the Refactoring phase.
+
+
+
+I personally tested the native section chooser using the arrow keys in Chrome. The arrow keys work correctly.
+
+
+
+Record this actual manual observation in report.md. Preserve the original failed headless test as historical evidence and distinguish it from the successful interactive test.
+
+
+
+For T-11, preserve the original failed zero-request assertion. Explain why it was overly strict. Add and execute a requirement-aligned test that verifies no form data submission, no visitor-data collection by the website code, no external tracking requests and no browser storage writes. A same-origin GET request for the favicon is allowed.
+
+
+
+Perform a focused maintainability refactoring:
+
+1. Investigate duplication between the English HTML content and the English translation dictionary.
+2. Reduce unnecessary duplication where practical while preserving graceful behavior when JavaScript is unavailable.
+3. Review repeated JavaScript logic and CSS declarations.
+4. Improve naming and organization where necessary.
+5. Preserve the current approved visual design, portrait, responsive layouts and all three languages.
+6. Preserve FR-01–FR-10 and NFR-01–NFR-07.
+7. Avoid overengineering and unnecessary dependencies.
+8. Execute regression tests after any changes.
+
+Record actual refactoring decisions, before-and-after observations, test results and limitations in report.md.
+
+
+
+Record the exact prompt and complete response in ai-evidence.md and update AI_USAGE.md truthfully.
+
+
+
+Leave personal translation review, independent user testing and deployed-site checks pending.
+
+
+
+Do not perform the final agentic review yet.\
+Do not fabricate results.\
+Do not modify the original assignment README.md or tests/.\
+Do not commit or push.
+
+
+
+Show the modified files, refactoring decisions and regression test results.
+
 ```
 
 ### Response
 
 ```text
-(paste here)
+**The requirement-aligned privacy test passed.** Across all three languages, all six form submissions were canceled. The only request after initial load was a same-origin GET for the favicon, with no query or body. The test observed zero external tracking requests, beacons, cookie assignments or browser-storage writes. Source inspection found no visitor-data collection in the application code.
+
+| Test | Recorded outcome |
+| --- | --- |
+| T-06 / T-17 — chooser | Preserved the headless ArrowDown **FAIL** and recorded your successful interactive Chrome test separately as **PASS**. |
+| T-11 / T-18 — privacy | Preserved the zero-request **FAIL**. Its assertion counted an ordinary favicon fetch as a privacy failure. T-18 checks submissions, collection, tracking and storage and **passed**. |
+| T-19 / T-20 — fallback | With JavaScript disabled at 320 px, all seven English sections remained reachable. Five sample dictionary edits synchronized correctly into HTML, and a second run made no changes. |
+
+**Refactoring and changed files.** English copy now has one editing location. After editing the dictionary, run the [fallback synchronizer](/Users/marius/PycharmProjects/se-practice/tsis-01/tools/sync-english.mjs) to refresh the static HTML. I separated language rendering from focus and scroll handling in [portfolio.js](/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js), consolidated the mobile grid rule in [styles.css](/Users/marius/PycharmProjects/se-practice/tsis-01/site/styles.css), and documented the workflow in the [site README](/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md) and [contributor instructions](/Users/marius/PycharmProjects/se-practice/tsis-01/site/AGENTS.md).
+
+The responsive regression passed at all four widths in all three languages. Six axe scans found zero violations, localized keyboard type-ahead passed in all three languages, and Nu HTML validation returned zero messages. Results and the exchange are recorded in [report.md](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md), [ai-evidence.md](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md) and [AI_USAGE.md](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md).
+
+Personal translation review, independent user testing, deployed-site checks and final agentic review remain pending. No commit or push was made.
+```
+
+### My evaluation
+
+<!-- Write below this line -->I approved the refactoring because it improved code maintainability without changing the visual design. The English synchronization tool reduces duplication, while the updated privacy test checks actual data collection instead of ordinary asset requests.
+
+---
+
+## Exchange 7
+
+| | |
+| --- | --- |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | review |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | Assignment, report, portfolio source, contributor instructions, design and synchronization tool. Review only. |
+
+### Prompt
+
+```text
+We are now at the final Agentic Review phase of CP4 for TSIS #01.
+
+
+
+Act as an independent senior software engineer reviewing the current website.
+
+
+
+Read the original assignment README.md, report.md, site/AGENTS.md, all website source files, translation dictionaries, design files and the fallback synchronization tool.
+
+
+
+Review the actual implementation against:
+
+- FR-01–FR-10
+- NFR-01–NFR-07
+- AC-01–AC-06
+- Security and privacy
+- Accessibility
+- Maintainability
+- Responsive design
+- Three-language completeness
+- Error handling and graceful degradation
+- Deployment readiness
+- Assignment compliance
+
+Provide at least five genuine, actionable review suggestions supported by actual source-code evidence.
+
+
+
+For each suggestion, provide:
+
+- ID
+- Severity
+- Affected file and code location
+- Finding
+- Reason
+- Proposed improvement
+- Trade-off
+- Verification method
+
+Distinguish confirmed defects from optional improvements and unverified risks.
+
+
+
+Do not manufacture findings to satisfy the assignment.
+
+
+
+Do not implement suggestions yet. I must personally review them and decide which to accept, correct or reject.
+
+
+
+The assignment requires at least three accepted, one corrected and one rejected suggestion, with reasons and verified evidence.
+
+
+
+Preserve the historical failed tests and successful retests.
+
+
+
+Record the exact agentic review prompt and complete response in ai-evidence.md and section 8.2 of report.md. Update AI_USAGE.md truthfully.
+
+
+
+Do not fill my personal decisions or evaluations on my behalf.
+
+
+
+Do not fabricate results.\
+Do not modify the original assignment README.md or tests/.\
+Do not commit or push.
+
+
+
+Present the complete review findings for my approval.
+
+```
+
+### Response
+
+```text
+**The portfolio implements FR-01–FR-10 on the local happy path.** I reproduced two interaction defects that the existing acceptance tests miss: the skip link leaves desktop keyboard users ahead of the section navigation, and selecting the active language can move the reader away from their place. Neither requires a visual redesign.
+
+### Findings for your decision
+
+**R1 · Medium · Confirmed accessibility defect**
+
+The skip link targets `main`, whose first child is the seven-link navigation. In desktop Chrome, Tab → Enter focused `main`; the next Tab landed on the Home navigation link. The shortcut bypasses the header but still makes a keyboard user traverse the section links before reaching the Home controls. **Proposal:** target the existing focusable Home heading. **Trade-off:** the shortcut will also skip the section menu. **Verify:** repeat the sequence at desktop and phone width, confirm heading focus, and check the next Tab reaches the chooser when JavaScript is available. [index.html, lines 13 and 22–27](/Users/marius/PycharmProjects/se-practice/tsis-01/site/index.html:13)
+
+::code-comment{title="[P2] Make Skip to content bypass the section menu" body="The next Tab after activating this link reaches the first desktop navigation item. Target the existing focusable Home heading and verify the following focus stop." file="/Users/marius/PycharmProjects/se-practice/tsis-01/site/index.html" start=13}
+
+**R2 · Low · Confirmed interaction defect**
+
+Every language-button activation calls `scrollIntoView()`, even when the requested language is already active. At 320 px, clicking English while reading Skills in English moved the page from y=1047 to y=867. **Proposal:** return early for the active locale while keeping the button focusable. **Trade-off:** the active button will no longer double as a jump to the section start. **Verify:** repeat the same-language click partway through Skills, then switch to Kazakh and check section visibility, focus and metadata as in AC-02. [portfolio.js, lines 45–54](/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js:45)
+
+::code-comment{title="[P3] Preserve reading position on active-language selection" body="Selecting English while already reading English scrolled Skills by 180 pixels. Short-circuit the redundant render and scroll for the active locale." file="/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js" start=47 end=53}
+
+**R3 · Medium · Confirmed maintenance failure mode**
+
+The fallback synchronizer relies on adjacent attributes in a fixed order. In a temporary copy, I reversed two valid Home-link attributes, changed the English accessible name and ran the tool. It exited successfully while leaving the old name in the HTML. The current template follows the documented convention, but an ordinary markup edit can silently break synchronization. **Proposal:** make unsupported bindings fail with their key and filename, or update attributes by name regardless of order. **Trade-off:** a guard is smaller; order-independent support accepts more valid templates. **Verify:** repeat the reordered-attribute case, then repeat T-20’s escaping and idempotence checks. [sync-english.mjs, lines 13–21](/Users/marius/PycharmProjects/se-practice/tsis-01/tools/sync-english.mjs:13)
+
+::code-comment{title="[P2] Detect a skipped fallback binding" body="Reordering the Home link attributes caused a successful run with stale fallback text. Detect skipped bindings or match attributes independently of order." file="/Users/marius/PycharmProjects/se-practice/tsis-01/tools/sync-english.mjs" start=15 end=17}
+
+**R4 · Low · Optional deployment safeguard**
+
+All three dictionaries are static imports. Blocking only `ru.js` locally left all seven English sections and native navigation available, but hid both the chooser and the entire language switch, including Kazakh. This confirms graceful English fallback and identifies the impact of one mis-served module. **Proposal:** keep the simple loader and add a CP5 check that each module is served as JavaScript and each language button actually works on the public URL. **Trade-off:** deployment verification catches a bad release but does not isolate a later resource outage. **Verify:** use a fresh browser session on the host, inspect the three module responses, then exercise FR-07 and FR-10. Public-host behavior remains unverified. [portfolio.js, lines 1–5](/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js:1) · [Deployment instructions](/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md:13)
+
+::code-comment{title="[P3] Check module delivery in the hosted smoke test" body="One blocked dictionary disabled all enhanced controls while leaving the English fallback usable. Check MIME types and actual control behavior after deployment." file="/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md" start=15}
+
+**R5 · Low · Confirmed assignment-documentation mismatch**
+
+The inventory instructions define `yes` as “that language version exists.” Several rows still say `Pending` for all languages even though the copy exists. For example, each dictionary contains the Projects empty state, and T-10 checked its rendered text. This obscures the distinction between implementation and personal translation approval. **Proposal:** mark verified, implemented versions `yes`; record personal review separately in §6.2. **Trade-off:** recording both statuses takes slightly more care when copy changes. **Verify:** compare each inventory row with the corresponding rendered element in all three languages before updating it. [report.md, §3.1](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md:125)
+
+::code-comment{title="[P3] Separate translation existence from author approval" body="The Projects empty state exists in all three dictionaries. Use the template’s existence flags for verified content and keep personal review pending separately." file="/Users/marius/PycharmProjects/se-practice/tsis-01/report.md" start=136}
+
+**R6 · Medium · Unverified publication risk**
+
+The site README records approval from the portrait subject and says the rights holder and licence are unconfirmed. The optimized file has zero EXIF entries, which addresses metadata exposure but cannot establish permission from the photographer. **Proposal:** before public launch, record the actual basis for reuse if you can confirm it, or choose an image with known permission. **Trade-off:** replacing the image would require checking its crop, metadata, performance and alternative text again. **Verify:** compare the permission with the exact image and intended public use; keep private correspondence out of the public site. [site README, line 19](/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md:19)
+
+::code-comment{title="[P2] Resolve portrait reuse permission before launch" body="The README accurately distinguishes subject approval from unconfirmed image rights. Record a verified basis for public reuse or select an asset with known permission." file="/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md" start=19}
+
+### Coverage and remaining evidence
+
+| Area | Review conclusion |
+| --- | --- |
+| **FR-01–FR-10 and AC-01–AC-06** | The section links, approved personal content, localized Projects empty state, GitHub handoff, privacy notice and chooser match the design. All three dictionaries have the same 35 populated keys. The existing traceability matrix supports the local acceptance paths; R1 and R2 cover additional interactions. |
+| **NFR-01–NFR-03** | Previous tests covered all four widths in all three languages, keyboard traversal, contrast and six clean post-fix axe scans. The independent visitor’s 60-second usability task remains unmeasured. R1 was reproducible despite the clean scans. |
+| **NFR-04–NFR-05** | T-18 supports the local application privacy claim. Translation rendering uses text and attribute assignments. No new credential or tracking issue emerged in review. Public URL privacy, certificate validity, mixed content and actual hosting behavior remain CP5 checks. |
+| **NFR-06–NFR-07** | The recorded local median LCP was 1.202 s; the deployed target remains open. Shared layout, equal dictionary keys and a static English fallback support maintainability. R3 identifies a reproducible gap in the maintenance tool. |
+| **Assignment evidence** | T-06 and T-11 remain historical failures alongside T-17 and T-18. Personal translation review, independent user testing and deployment evidence remain pending. Your §8.3 decisions, reasons and evaluations are yours to supply after verification. |
+
+I recorded the exact prompt and complete review in [report.md §8.2](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md) and [ai-evidence.md, Exchange 7](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md), and updated [AI_USAGE.md](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md). No suggestion was implemented, committed or pushed.
 ```
 
 ### My evaluation
 
 <!-- Write below this line -->
+
+R1 — Accepted: improves keyboard accessibility.
+R2 — Accepted: prevents unnecessary movement when selecting the active language.
+R3 — Corrected: I prefer fail-fast validation over introducing a more complex HTML parser.
+R4 — Accepted: deployment module checks will help identify hosting-related failures.
+R5 — Accepted: implemented translations and personal translation approval should be recorded separately.
+R6 — Accepted: I confirm that I own the rights to the portrait and approve its public display.
+
+---
+
+## Exchange 8
+
+| | |
+| --- | --- |
+| Phase (planning / implementation / testing / debugging / refactoring / review) | review |
+| Tool and model | Codex / gpt-6.2-astra |
+| Date | 2026-12-12 |
+| Context given (files, requirements, constraints) | Author decisions on R1–R6, current implementation, historical failures and review probes. |
+
+### Prompt
+
+```text
+We are finalizing CP4 following the agentic review.
+
+My proposed review decisions are:
+
+R1 — Accepted. Fix the skip link so keyboard users can bypass the section navigation and reach the Home content directly.
+
+R2 — Accepted. Prevent unnecessary scrolling when the already active language is selected.
+
+R3 — Corrected. Instead of adding complex attribute-order-independent parsing, implement a simpler fail-fast validation mechanism. Report unsupported or skipped bindings with the filename and translation key. Validate all required bindings before writing the HTML. Preserve the existing synchronization architecture.
+
+R4 — Accepted. Add module delivery and language-switching checks to the CP5 deployment checklist. Do not claim these checks have passed before deployment.
+
+R5 — Accepted. Update the content inventory for verified existing translations. Keep personal translation approval separate.
+
+R6 — Pending my confirmation of portrait reuse permission.
+
+Additionally, identify genuine alternative architecture or implementation suggestions that could reasonably be rejected based on the current requirements and codebase. Explain their benefits, costs and evidence. Do not invent unnecessary defects or record a rejection on my behalf.
+
+Implement the approved changes and execute relevant regression tests.
+
+Preserve the approved visual design and all existing requirements.
+
+Record actual verification evidence and historical failures. Do not fabricate PASS results.
+
+Update report.md, ai-evidence.md and AI_USAGE.md truthfully. Leave my personal evaluations and final decision reasons for my review.
+
+Do not modify the original assignment README.md or tests/.
+
+Do not commit or push.
+
+Show the implementation results, regression test results and remaining actions.
+
+```
+
+### Response
+
+```text
+Implemented **R1 and R2 as accepted, R3 as corrected, and R4 and R5 as accepted**. R6 remains pending your confirmation of portrait reuse permission.
+
+| Decision | Implementation and verification |
+| --- | --- |
+| R1 — Skip link | Targets the Home heading. At 320 and 1440 px, Enter focused the heading and the next Tab reached the chooser. [index.html](/Users/marius/PycharmProjects/se-practice/tsis-01/site/index.html) |
+| R2 — Active language | Selecting the current language skips rendering and scrolling. All three languages retained scroll position and button focus at both widths. Switching to a different language also passed its regression. [portfolio.js](/Users/marius/PycharmProjects/se-practice/tsis-01/site/portfolio.js) |
+| R3 — Fallback synchronization | The existing synchronizer validates bindings before writing. Six invalid fixtures each produced a filename-and-key error and left the input unchanged. A valid edit escaped correctly and produced byte-identical HTML on the second run. [sync-english.mjs](/Users/marius/PycharmProjects/se-practice/tsis-01/tools/sync-english.mjs) |
+| R4 — Deployment checklist | Added hosted module response and MIME checks, in-place language switching, metadata, focus and chooser validation. All public-site results remain pending CP5. [Deployment checklist](/Users/marius/PycharmProjects/se-practice/tsis-01/site/README.md) |
+| R5 — Translation inventory | Marked verified implemented versions in §3.1. Personal translation approval remains separate in §6.2. [Report](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md) |
+
+**Regression results.** T-01–T-12 produced ten passes and reproduced the two historical failures: headless ArrowDown in T-06 and the zero-request assertion in T-11. Your successful interactive Chrome observation remains in T-17. T-18 passed again: six canceled form submissions, zero storage writes, and one same-origin favicon GET during interaction. All 12 language/width combinations passed, six axe scans found zero violations, the no-JavaScript navigation check passed, and Nu returned zero HTML validation messages.
+
+**Two alternatives for your judgment:**
+
+- **Load dictionaries on demand.** Blocking one dictionary previously disabled all enhanced controls. Independent loading could preserve the other languages during a partial deployment, at the cost of asynchronous loading, focus recovery and additional error-state tests. The current static imports already provide a working English fallback.
+- **Use an HTML parser for fallback generation.** A parser could accept reordered attributes automatically. It would add a development dependency and could change serialized markup. The corrected guard now catches unsupported edits before writing, which is a practical option for this single controlled template.
+
+The decisions and verification evidence are in [report.md §8.3](/Users/marius/PycharmProjects/se-practice/tsis-01/report.md). I also updated [AI evidence](/Users/marius/PycharmProjects/se-practice/tsis-01/ai-evidence.md) and [AI disclosure](/Users/marius/PycharmProjects/se-practice/tsis-01/AI_USAGE.md). Your final reasons, evaluations and rejection decision remain open, along with portrait permission, personal translation review, independent user testing and CP5 deployment checks. No commit or push was made.
+```
+
+### My evaluation
+
+<!-- Write below this line -->
+
+R7 — Rejected: loading translation dictionaries on demand would introduce unnecessary asynchronous complexity for my small static website. I prefer static imports and the existing English fallback.

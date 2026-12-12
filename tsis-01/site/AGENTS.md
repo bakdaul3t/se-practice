@@ -10,7 +10,7 @@ Serve this directory with `python3 -m http.server 8000 --bind 127.0.0.1`. Check 
 
 ## Conventions
 
-Use semantic HTML, UTF-8, shared CSS and vanilla JavaScript. Keep section fragments stable. Keep dictionary keys identical across lang/en.js, lang/kk.js and lang/ru.js and synchronize the initial English HTML when copy changes. Use only local assets. Keep credentials and private details out of every public file.
+Use semantic HTML, UTF-8, shared CSS and vanilla JavaScript. Keep section fragments stable. Keep dictionary keys identical across lang/en.js, lang/kk.js and lang/ru.js. Edit English copy in lang/en.js, then run `node ../tools/sync-english.mjs` from site/ to refresh the static fallback. Keep text bindings on leaf elements and localized attribute pairs together. Use only local assets. Keep credentials and private details out of every public file.
 
 ## Acceptance criteria
 
